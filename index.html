@@ -411,6 +411,33 @@ transition:border-color .2s ease,box-shadow .2s ease;
 @media(max-width:720px){.skills-grid{grid-template-columns:1fr}.chassis-card-visual{min-height:270px!important}.chassis-photo-label{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.card,.skill,.hero-gallery-slide,.card-visual svg{transition:none!important;animation:none!important}.skill:hover{transform:none}}
 </style>
+<style>
+header.hero {
+  padding-top: clamp(230px, 23vw, 380px);
+  background: #09090c;
+}
+header.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: clamp(330px, 36vw, 540px);
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+  background-image: linear-gradient(to bottom, transparent 48%, #09090c 100%), linear-gradient(to right, rgba(9,9,12,.68), transparent 42%, transparent 62%, rgba(9,9,12,.38)), url("assets/kart-home-cover.webp");
+  background-position: center, center, 50% 66%;
+  background-size: cover, cover, 135% auto;
+  background-repeat: no-repeat;
+}
+header.hero::after { display: none; }
+@media (max-width: 720px) {
+  header.hero { padding-top: 215px; }
+  header.hero::before { height: 285px; background-size: cover, cover, max(160%, 640px) auto; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#experience">Skip to projects</a>
