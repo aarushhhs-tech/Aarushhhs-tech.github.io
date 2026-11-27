@@ -427,15 +427,15 @@ header.hero::before {
   border-radius: 0;
   box-shadow: none;
   animation: none;
-  background-image: linear-gradient(to bottom, transparent 48%, #09090c 100%), linear-gradient(to right, rgba(9,9,12,.68), transparent 42%, transparent 62%, rgba(9,9,12,.38)), url("assets/kart-home-cover.webp");
-  background-position: center, center, 50% 66%;
-  background-size: cover, cover, 135% auto;
+  background-image: linear-gradient(to bottom, transparent 48%, #09090c 100%), linear-gradient(to right, rgba(9,9,12,.68), transparent 42%, transparent 62%, rgba(9,9,12,.38)), url("assets/kart-home-cover.webp?v=11bd7cc");
+  background-position: center, center, 50% 62%;
+  background-size: cover, cover, cover;
   background-repeat: no-repeat;
 }
 header.hero::after { display: none; }
 @media (max-width: 720px) {
   header.hero { padding-top: 215px; }
-  header.hero::before { height: 285px; background-size: cover, cover, max(160%, 640px) auto; }
+  header.hero::before { height: 285px; background-position: center, center, 50% 70%; }
 }
 </style>
 </head>
