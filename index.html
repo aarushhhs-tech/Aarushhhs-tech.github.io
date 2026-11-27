@@ -413,30 +413,15 @@ transition:border-color .2s ease,box-shadow .2s ease;
 </style>
 <style>
 header.hero {
-  padding-top: calc(clamp(330px, 36vw, 540px) + 16px);
-  background: #09090c;
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+  padding-top: clamp(170px, 22vw, 320px);
+  background: linear-gradient(to bottom, transparent 20%, rgba(9,9,12,.62) 100%),
+    url("assets/material-review-cover.webp") center 57% / cover no-repeat;
 }
-header.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: clamp(330px, 36vw, 540px);
-  aspect-ratio: auto;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  animation: none;
-  background-image: url("assets/material-review-cover.webp");
-  background-position: 50% 58%;
-  background-size: cover;
-  background-repeat: no-repeat;
-}
-header.hero::after { display: none; }
-@media (max-width: 720px) {
-  header.hero { padding-top: 300px; }
-  header.hero::before { height: 285px; }
-}
+header.hero::before, header.hero::after { content: none; }
 </style>
 <style>.chassis-feature-image{object-fit:contain;background:white}.project-study-gallery img[src*="/fdr-"]{object-fit:contain;background:white}</style>
 <style>.hero-gallery-dots{flex-wrap:wrap;justify-content:flex-end}.hero-gallery-bottom{gap:12px}</style>
