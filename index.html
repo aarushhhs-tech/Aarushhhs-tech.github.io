@@ -413,15 +413,26 @@ transition:border-color .2s ease,box-shadow .2s ease;
 </style>
 <style>
 header.hero {
+  --photo-height: clamp(250px, 26vw, 390px);
   box-sizing: border-box;
-  width: 100vw;
-  max-width: none;
-  margin-inline: calc(50% - 50vw);
-  padding-top: clamp(170px, 22vw, 320px);
-  background: linear-gradient(to bottom, transparent 20%, rgba(9,9,12,.62) 100%),
-    url("assets/material-review-cover.webp") center 57% / cover no-repeat;
+  width: 100%;
+  padding-top: calc(var(--photo-height) + 12px);
+  justify-content: flex-start;
+  background: #09090c;
 }
 header.hero::before, header.hero::after { content: none; }
+.hero-cover {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--photo-height);
+  background: linear-gradient(to bottom, transparent 60%, rgba(9,9,12,.36) 80%, #09090c),
+    url("assets/material-review-cover.webp") 50% 56% / cover no-repeat;
+}
+@media (max-width: 720px) {
+  header.hero { --photo-height: clamp(210px, 62vw, 300px); }
+  .hero-cover { background-position: center, 50% 56%; }
+  .university-identity { margin-bottom: 14px; }
+}
 </style>
 <style>.chassis-feature-image{object-fit:contain;background:white}.project-study-gallery img[src*="/fdr-"]{object-fit:contain;background:white}</style>
 <style>.hero-gallery-dots{flex-wrap:wrap;justify-content:flex-end}.hero-gallery-bottom{gap:12px}</style>
@@ -435,6 +446,7 @@ header.hero::before, header.hero::after { content: none; }
     <div class="navlinks"><button class="about-nav" type="button" data-open-about aria-haspopup="dialog" aria-controls="aboutModal">About Me</button><a href="#experience">Projects &amp; Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
   </nav>
   <header class="hero">
+    <div class="hero-cover" aria-hidden="true"></div>
     <div class="university-identity"><img src="https://www.tamu.edu/_files/images/logos/primaryTAM.png" alt="Texas A&amp;M University logo" width="64" height="64"><span>Texas A&amp;M University</span></div><div class="eyebrow">Texas A&amp;M University · General Engineering · Class of 2030</div>
     <div class="hero-project-status" aria-label="Current active projects"><span><i class="live-dot" aria-hidden="true"></i> EcoCAR Project</span><span><i class="live-dot" aria-hidden="true"></i> Go-Kart Project</span></div>
     <div class="hero-showcase">
