@@ -580,6 +580,30 @@ html{scroll-padding-top:110px}#app{overflow:clip}
 @media(max-width:900px){.project-journey>.project-scene{padding-bottom:28px}.scene-visuals,.rocket-display{height:clamp(210px,34vh,360px)}.gallery-layout .hero-gallery-stage{min-height:0}.gallery-side a{min-height:120px}.eco-feature{min-height:0}}
 @media(max-width:600px){.project-journey>.project-transition+.project-scene{padding-top:20px}.scene-toggle{margin-bottom:13px}.scene-visuals,.rocket-display{height:clamp(185px,30vh,270px)}.cta h2{font-size:36px}.cta .actions .btn{min-height:38px}.gallery-side a{min-height:90px}.project-transition-title .project-live{font-size:11px}.hero-gallery-bottom{gap:8px}.model-story .model-footer{padding-bottom:7px}}
 </style>
+<style>
+/* FEA presentation: aligned panels, readable data and short-screen support. */
+#engineering-showcase{box-sizing:border-box;width:100%;max-width:1448px;margin-inline:auto;padding-inline:var(--page-gutter);overflow:visible}
+#engineering-showcase .showcase-sticky{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,2.7vw,38px);align-items:stretch;min-width:0}
+#engineering-showcase .showcase-stage{box-sizing:border-box;aspect-ratio:auto;min-height:0;height:clamp(280px,50vh,470px);max-height:calc(100vh - var(--showcase-top,90px) - 28px);padding:14px;background:#131219;border:1px solid #353140;border-radius:14px;gap:12px}
+#engineering-showcase .showcase-stage img{display:block;flex:1 1 0;min-height:0;height:0;width:100%;max-width:100%;object-fit:contain;border-radius:6px;transform:none!important}
+#engineering-showcase .showcase-topline,#engineering-showcase .showcase-bottomline{justify-content:space-between;width:100%;font-size:10px;letter-spacing:.035em;flex-shrink:0}
+#engineering-showcase .showcase-topline a{margin-left:auto;white-space:nowrap}
+#engineering-showcase .showcase-copy{box-sizing:border-box;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:clamp(18px,2.6vw,34px);border:1px solid #353140;border-radius:14px;background:#131219}
+#engineering-showcase .showcase-copy h3{font-size:clamp(28px,3.3vw,48px);line-height:1.1;margin:10px 0 14px}
+#engineering-showcase .showcase-stats{grid-template-columns:repeat(auto-fit,minmax(85px,1fr));min-height:0;gap:12px;margin:8px 0 16px}
+#engineering-showcase .showcase-stat{min-width:0;padding-top:10px;border-top:1px solid #494458}
+#engineering-showcase .showcase-stat strong{display:block;font-size:clamp(18px,2vw,29px);line-height:1.15;white-space:normal;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+#engineering-showcase .showcase-stat small{display:block;color:#c7c2d5;font-size:11px;line-height:1.35;margin-top:5px}
+#engineering-showcase .showcase-controls{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#engineering-showcase .showcase-controls button{padding:8px 11px;font-size:11px;line-height:1.2}
+#engineering-showcase .showcase-hint{font-size:11px;line-height:1.4;margin:12px 0 14px;color:#bcb8cb}
+#engineering-showcase .showcase-hint::after,#engineering-showcase .showcase-hint::before{content:none!important}
+#engineering-showcase #showcase-details{align-self:flex-start;margin-top:0}
+#engineering-showcase .showcase-meter{margin:0}
+@media(max-width:900px),(max-height:620px){#engineering-showcase .showcase-sticky{position:static;grid-template-columns:1fr;gap:14px}#engineering-showcase .showcase-stage{height:auto;max-height:none;aspect-ratio:16/10}#engineering-showcase .showcase-copy{padding:20px}#engineering-showcase .showcase-stat strong{font-size:23px}}
+@media(max-width:600px){#engineering-showcase .showcase-stage{padding:10px;aspect-ratio:4/3}#engineering-showcase .showcase-copy{padding:16px}#engineering-showcase .showcase-copy h3{font-size:30px}#engineering-showcase .showcase-stat strong{font-size:19px}#engineering-showcase .showcase-stats{gap:8px}#engineering-showcase .showcase-topline,#engineering-showcase .showcase-bottomline{font-size:9px}}
+.quick-view #engineering-showcase .showcase-hint{display:block}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#profile">Skip to content</a>
@@ -598,7 +622,7 @@ html{scroll-padding-top:110px}#app{overflow:clip}
 <div class="showcase-copy"><div class="kicker" id="showcase-kicker">01 / Geometry</div><h3 id="showcase-heading">The final frame.</h3><p id="showcase-description" hidden></p>
 <div class="showcase-stats" id="showcase-stats"><div class="showcase-stat"><strong>25.66 lb</strong><small>CAD frame mass</small></div><div class="showcase-stat"><strong>68 × 25</strong><small>Frame size (in)</small></div><div class="showcase-stat"><strong>1020</strong><small>AISI steel grade</small></div></div>
 <div class="showcase-meter" aria-hidden="true"><span id="showcase-meter"></span></div><div class="showcase-controls" aria-label="Select chassis study"><button type="button" aria-pressed="true">Frame</button><button type="button" aria-pressed="false">Static</button><button type="button" aria-pressed="false">Torsion</button><button type="button" aria-pressed="false">Braking</button><button type="button" aria-pressed="false">Cornering</button></div>
-<p class="showcase-hint">Scroll or select.</p><button type="button" class="btn secondary" id="showcase-details">Project details ↗</button></div>
+<p class="showcase-hint">Select a load case to inspect the results.</p><button type="button" class="btn secondary" id="showcase-details">Project details ↗</button></div>
 </div></div>
 <div class="design-story"><div class="design-story-head"><div><div class="kicker">Design evolution</div><h3>Concept → Final</h3></div></div><div class="design-compare"><figure><a href="assets/initial-go-kart-chassis-full.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" src="assets/initial-go-kart-chassis-full.webp" alt="Initial SolidWorks go-kart chassis concept"></a><figcaption><span>01 / Initial concept</span></figcaption></figure><figure><a href="assets/fdr-frame.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" src="assets/fdr-frame.webp" alt="Final chassis isometric and top views from final design review"></a><figcaption><span>02 / Final design review</span></figcaption></figure></div><div class="engineering-process"><article><span>01 / Scope</span><h4>Requirements</h4><p>Fit · Packaging · Mass</p></article><article><span>02 / Model</span><h4>CAD</h4><p>SOLIDWORKS · Interfaces</p></article><article><span>03 / Analyze</span><h4>FEA</h4><p>FOS · Deflection · Rigidity</p></article><article><span>04 / Review</span><h4>FDR</h4><p>Design review</p></article></div><div class="ownership-note"><div class="kicker">Design contribution</div><p>Concepts, CAD, structural simulations and design-review presentations.</p></div></div>
 <div class="load-comparison"><div><div class="kicker">Simulation overview</div><h3>FEA results</h3><p>Simulated, not physically validated.</p><a href="assets/asme-go-kart-team-1-fdr.pdf" class="btn secondary" target="_blank" rel="noopener noreferrer">FDR report ↗</a></div><div class="load-chart"><div class="load-chart-header"><span>Load case / factor of safety</span><span>Max. displacement</span></div>
