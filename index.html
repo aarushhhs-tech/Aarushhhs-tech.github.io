@@ -619,6 +619,55 @@ html{scroll-padding-top:110px}#app{overflow:clip}
 @media(max-width:600px){#app .model-story .model-stage{height:clamp(280px,52vh,430px)}#app .model-story .model-overlay{font-size:9px;inset:6px 0 auto}#app .model-story .model-footer{padding-top:10px}}
 .quick-view #app .model-story .model-stage{height:clamp(280px,47vh,560px)!important}
 </style>
+<style>
+/* Open editorial layout: photographs are the surfaces, not the containers. */
+#app .kart-overview,#app .eco-feature{background:transparent;border:0;border-radius:0;overflow:visible;gap:clamp(22px,4vw,58px)}
+#app .kart-overview-visual{background:transparent;border-radius:12px;overflow:hidden}
+#app .kart-overview-visual a{padding:0;background:#e7e7e9;border-radius:12px;overflow:hidden;min-height:0;aspect-ratio:16/10}
+#app .kart-overview-visual img{width:100%;height:100%;max-height:none;object-fit:contain}
+#app .kart-overview-copy,#app .eco-info{background:transparent;padding:12px 0;min-width:0}
+#app .overview-stats{border-color:#383442}
+#app .overview-note{color:#b3afc2}
+#app .intro-portrait{border:0;box-shadow:none;background:transparent;border-radius:12px}
+#app .eco-photo{border:0;border-radius:12px;overflow:hidden;background:transparent;aspect-ratio:16/10;min-height:0;align-self:center}
+#app .eco-photo img{object-fit:contain}
+#app .eco-photo figcaption{border-radius:4px}
+#app .project-scene-inner{background:transparent;box-shadow:none;border:0}
+#app .scene-toggle{border:0;border-bottom:1px solid #34313f;border-radius:0;background:transparent;box-shadow:none}
+#app .scene-content{background:transparent;border:0;box-shadow:none}
+#app .scene-visuals{background:transparent;border:0;border-radius:0;gap:clamp(10px,2vw,24px);overflow:visible}
+#app .scene-visuals img{background:#ececef;border:0;border-radius:10px;object-fit:contain;min-width:0;max-width:100%}
+#app .rocket-display{background:transparent;border:0;border-radius:0;overflow:visible;gap:clamp(16px,3vw,36px)}
+#app .rocket-brand{background:transparent;border:0;box-shadow:none}
+#app .rocket-art{background:transparent;border:0;box-shadow:none;border-radius:10px;overflow:hidden}
+#app .rocket-art img{border-radius:10px;object-fit:contain}
+#app #engineering-showcase .showcase-stage,#app #engineering-showcase .showcase-copy{background:transparent;border:0;border-radius:0;box-shadow:none}
+#app #engineering-showcase .showcase-stage{padding:0}
+#app #engineering-showcase .showcase-stage::before{display:none}
+#app #engineering-showcase .showcase-copy{padding:10px 0 10px clamp(0px,1vw,14px)}
+#app #engineering-showcase .showcase-stage img{border-radius:8px}
+#app #engineering-showcase .showcase-topline,#app #engineering-showcase .showcase-bottomline{color:#bab3ce}
+#app .design-story,#app .load-comparison,#app .rigidity-tool{background:transparent;border:0;border-top:1px solid #34313f;border-radius:0;box-shadow:none;padding-inline:0;padding-block:clamp(24px,4vw,44px)}
+#app .design-compare figure{border:0;background:transparent;border-radius:0;box-shadow:none}
+#app .design-compare figure a{display:block;overflow:hidden;border-radius:10px}
+#app .design-compare figure img{border:0;border-radius:10px}
+#app .engineering-process article{border:0;border-top:1px solid #34313f;border-radius:0;background:transparent;box-shadow:none;padding:14px 0}
+#app .ownership-note{background:transparent;border:0;border-left:2px solid #8174b1;border-radius:0;box-shadow:none}
+#app .rigidity-panel{background:transparent;border:0;box-shadow:none}
+#app .load-chart{background:transparent;border:0;box-shadow:none}
+#app .selected-gallery .hero-gallery{background:transparent;border:0;box-shadow:none;padding:0;border-radius:0}
+#app .hero-gallery-stage{border:0;border-radius:12px;box-shadow:none}
+#app .gallery-side a{border:0;border-radius:12px;box-shadow:none}
+#app .skills-grid{column-gap:clamp(24px,4vw,60px);row-gap:0}
+#app .skill{background:transparent;border:0;border-top:1px solid #383442;border-radius:0;box-shadow:none;padding:20px 0}
+#app .credential-row{background:transparent;border:0;border-top:1px solid #383442;border-bottom:1px solid #383442;border-radius:0;box-shadow:none;padding:20px 0}
+#app .credential-brand{background:transparent;border:0;box-shadow:none}
+#app .cta{background:transparent;border:0;border-top:1px solid #383442;border-radius:0;box-shadow:none;padding:clamp(28px,5vw,64px) 0}
+#app .cta::before,#app .cta::after{display:none}
+#app .cta h2{color:#f4f2fa}
+@media(max-width:900px){#app .kart-overview,#app .eco-feature{gap:24px}#app .kart-overview-copy,#app .eco-info{padding:8px 0}#app #engineering-showcase .showcase-copy{padding:12px 0 0}}
+@media(max-width:600px){#app .kart-overview,#app .eco-feature{gap:16px}#app .kart-overview-visual,#app .kart-overview-visual a,#app .eco-photo,#app .hero-gallery-stage,#app .gallery-side a{border-radius:8px}#app .scene-visuals img,#app .rocket-art,#app .rocket-art img{border-radius:8px}#app .skill{padding:16px 0}#app .credential-row{padding:15px 0;gap:12px}#app .cta{padding-block:24px}#app .design-story,#app .load-comparison,#app .rigidity-tool{padding-block:22px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#profile">Skip to content</a>
