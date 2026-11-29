@@ -436,14 +436,33 @@ header.hero::before, header.hero::after { content: none; }
 </style>
 <style>.chassis-feature-image{object-fit:contain;background:white}.project-study-gallery img[src*="/fdr-"]{object-fit:contain;background:white}</style>
 <style>.hero-gallery-dots{flex-wrap:wrap;justify-content:flex-end}.hero-gallery-bottom{gap:12px}</style>
+<style>
+#app{overflow:clip}
+.reading-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:#a99bff;z-index:999;pointer-events:none}
+#engineering-showcase{background:#09090c;padding:80px clamp(20px,7vw,100px);color:#f3f1ff}
+.showcase-scroll{height:220vh;position:relative}
+.showcase-sticky{position:sticky;top:8vh;min-height:76vh;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,5vw,72px);align-items:center}
+.showcase-stage{position:relative;overflow:hidden;border:1px solid #353146;border-radius:24px;background:radial-gradient(ellipse at center,#27243a,#101016 70%);aspect-ratio:4/3;display:grid;place-items:center;isolation:isolate}
+.showcase-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(#a99bff0c 1px,transparent 1px),linear-gradient(90deg,#a99bff0c 1px,transparent 1px);background-size:32px 32px;z-index:-1}
+.showcase-stage img{width:90%;height:85%;object-fit:contain;transition:opacity .2s;will-change:transform;filter:drop-shadow(0 20px 25px #0008)}
+.showcase-label{position:absolute;left:18px;top:18px;font:700 10px/1.4 monospace;letter-spacing:.13em;color:#c9c0ff}
+.showcase-count{position:absolute;right:18px;bottom:18px;font:700 12px monospace;color:#c9c0ff}
+.showcase-copy h3{font-size:clamp(30px,4vw,58px);letter-spacing:-.055em;line-height:1.02;margin:16px 0}
+.showcase-copy p{color:#c3c0d2;line-height:1.7}
+.showcase-meter{height:2px;background:#343044;margin:24px 0}.showcase-meter span{display:block;background:#a99bff;height:100%;width:25%;transition:width .2s}
+.showcase-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.showcase-controls button{font:inherit;font-size:12px;color:#d8d3ef;background:#17151f;border:1px solid #3a354d;border-radius:99px;padding:9px 14px;cursor:pointer}.showcase-controls button[aria-pressed=true]{background:#a99bff;color:#09090c;border-color:#a99bff}
+.showcase-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:32px 0}.showcase-stat{border-top:1px solid #514969;padding-top:14px}.showcase-stat strong{display:block;font-size:clamp(18px,3vw,30px);color:#c9c0ff}.showcase-stat small{color:#b8b5c7;font-size:11px}
+@media(max-width:760px){.showcase-scroll{height:auto}.showcase-sticky{position:static;grid-template-columns:1fr;min-height:0}.showcase-stage{aspect-ratio:4/3}.showcase-stats{gap:8px}}
+@media(prefers-reduced-motion:reduce){.showcase-scroll{height:auto}.showcase-sticky{position:static;min-height:0}.showcase-stage img,.showcase-meter span{transition:none;transform:none!important}}
+</style>
 </head>
-<body>
+<body><div class="reading-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#experience">Skip to projects</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <div id="app">
   <nav class="nav" aria-label="Main navigation">
     <div class="brand"><span class="mark">AS</span><span>AARUSH SHARMA <span style="font-weight:500;opacity:.55">/ ENGINEERING</span></span></div>
-    <div class="navlinks"><button class="about-nav" type="button" data-open-about aria-haspopup="dialog" aria-controls="aboutModal">About Me</button><a href="#experience">Projects &amp; Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+    <div class="navlinks"><button class="about-nav" type="button" data-open-about aria-haspopup="dialog" aria-controls="aboutModal">About Me</button><a href="#experience">Projects &amp; Experience</a><a href="#engineering-showcase">Chassis Study</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
   </nav>
   <header class="hero">
     <div class="hero-cover" aria-hidden="true"></div>
@@ -520,6 +539,13 @@ header.hero::before, header.hero::after { content: none; }
     </div>
   </section>
   <div class="section-divider" aria-hidden="true"></div>
+<section id="engineering-showcase" aria-labelledby="showcase-title">
+<div class="kicker">Featured engineering study / 01</div><h2 id="showcase-title">Built to be tested.</h2><p class="section-intro">Explore the final chassis and the simulation results behind the design. Scroll through the study or select a view.</p>
+<div class="showcase-scroll"><div class="showcase-sticky">
+<div class="showcase-stage"><span class="showcase-label">REV-BULL RACING / FDR</span><img id="showcase-image" src="assets/fdr-frame.webp" alt="Final chassis CAD views"><span class="showcase-count" id="showcase-count">01 / 04</span></div>
+<div class="showcase-copy"><div class="kicker" id="showcase-kicker">01 / Geometry</div><h3 id="showcase-heading">The final frame.</h3><p id="showcase-description">A symmetrical AISI 1020 steel chassis, developed in SolidWorks and refined through simulation.</p><div class="showcase-meter" aria-hidden="true"><span id="showcase-meter"></span></div><div class="showcase-controls" aria-label="Select chassis study"><button type="button" aria-pressed="true">Frame</button><button type="button" aria-pressed="false">Static</button><button type="button" aria-pressed="false">Torsion</button><button type="button" aria-pressed="false">Cornering</button></div>
+<div class="showcase-stats"><div class="showcase-stat"><strong>25.66 lb</strong><small>CAD frame mass</small></div><div class="showcase-stat"><strong>1,269</strong><small>lbf·in/° rigidity</small></div><div class="showcase-stat"><strong>2.9</strong><small>Static FOS</small></div></div><button type="button" class="btn secondary" id="showcase-details">Explore full project ↗</button></div>
+</div></div></section>
   <section class="section alt" id="skills">
     <div class="section-head"><div><div class="kicker">Tools &amp; approach</div><h2>Building a practical toolkit</h2></div><p class="section-intro">The tools I use to model components, work through technical problems, and communicate ideas.</p></div>
     <div class="skills-grid">
@@ -740,6 +766,18 @@ if(reduced.addEventListener)reduced.addEventListener('change',start);
 show(0);start();
 })();
 
+</script>
+<script>
+(()=>{const root=document.querySelector('#engineering-showcase');if(!root)return;
+const views=[['Geometry','The final frame.','A symmetrical AISI 1020 steel chassis, developed in SolidWorks and refined through simulation.','frame','Final chassis CAD views'],['Static loading','Strength under load.','Static FEA predicts a minimum factor of safety of 2.9 and maximum displacement of 0.074 in.','static','Static FEA results'],['Torsional loading','Engineering stiffness.','A simulated 3,600 lbf·in torque and 2.838° twist give approximately 1,269 lbf·in/° torsional rigidity.','torsion','Torsion FEA results'],['Cornering','Lateral load response.','Cornering FEA predicts a minimum factor of safety of 3.4 and maximum displacement of 0.063 in.','cornering','Cornering FEA results']];
+const $=id=>document.getElementById(id),track=root.querySelector('.showcase-scroll'),buttons=[...root.querySelectorAll('.showcase-controls button')],motion=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:760px)');let current=0,queued=false;
+function render(i){current=i;const v=views[i];$('showcase-image').src='assets/fdr-'+v[3]+'.webp';$('showcase-image').alt=v[4];$('showcase-kicker').textContent='0'+(i+1)+' / '+v[0];$('showcase-heading').textContent=v[1];$('showcase-description').textContent=v[2];$('showcase-count').textContent='0'+(i+1)+' / 04';$('showcase-meter').style.width=(i+1)*25+'%';buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));}
+function update(){queued=false;const max=document.documentElement.scrollHeight-innerHeight;document.querySelector('.reading-progress').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/(max||1)))+')';if(motion.matches||mobile.matches)return;const rect=track.getBoundingClientRect(),span=track.offsetHeight-root.querySelector('.showcase-sticky').offsetHeight;const p=Math.max(0,Math.min(1,(innerHeight*.08-rect.top)/Math.max(1,span)));const i=Math.min(3,Math.floor(p*4));if(i!==current)render(i);$('showcase-image').style.transform='scale('+(1+.055*(p*4-i))+')';}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update);}}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>{render(i);if(!mobile.matches&&!motion.matches){const span=track.offsetHeight-root.querySelector('.showcase-sticky').offsetHeight;window.scrollTo({top:scrollY+track.getBoundingClientRect().top-innerHeight*.08+span*(i+.12)/4,behavior:'smooth'});}}));
+$('showcase-details').addEventListener('click',()=>{const card=document.querySelector('.card[data-project="3"]');if(card){openProject(3,$('showcase-details'));document.getElementById('projectArt').innerHTML=card.querySelector('.cad-logos,.organization-logo,svg')?.outerHTML||'';}});
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);queue();
+})();
 </script>
 </body>
 </html>
