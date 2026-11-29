@@ -438,7 +438,7 @@ header.hero::before, header.hero::after { content: none; }
 <style>.hero-gallery-dots{flex-wrap:wrap;justify-content:flex-end}.hero-gallery-bottom{gap:12px}</style>
 <style>
 #app{overflow:clip}
-.reading-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:#a99bff;z-index:999;pointer-events:none}
+
 #engineering-showcase{background:#09090c;padding:80px clamp(20px,7vw,100px);color:#f3f1ff}
 .showcase-scroll{height:220vh;position:relative}
 .showcase-sticky{position:sticky;top:8vh;min-height:76vh;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,5vw,72px);align-items:center}
@@ -455,8 +455,24 @@ header.hero::before, header.hero::after { content: none; }
 @media(max-width:760px){.showcase-scroll{height:auto}.showcase-sticky{position:static;grid-template-columns:1fr;min-height:0}.showcase-stage{aspect-ratio:4/3}.showcase-stats{gap:8px}}
 @media(prefers-reduced-motion:reduce){.showcase-scroll{height:auto}.showcase-sticky{position:static;min-height:0}.showcase-stage img,.showcase-meter span{transition:none;transform:none!important}}
 </style>
+<style>
+html{scroll-padding-top:110px}#app{overflow:clip}
+.gallery-tools{display:flex;align-items:center;gap:12px}.gallery-pause{font:inherit;font-size:11px;background:none;border:1px solid #514969;color:#d8d3ef;border-radius:99px;padding:4px 9px;cursor:pointer}.gallery-pause:hover,.gallery-pause:focus-visible{border-color:#b8adff}
+.hero-gallery-slide:not(.is-active)::before{background-image:none}
+.showcase-intro{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:32px}.showcase-intro .section-intro{margin:0}
+.showcase-scroll{height:255vh}.showcase-sticky{top:var(--showcase-top,90px);min-height:0;align-items:center;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.showcase-stage{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/3;padding:16px;min-width:0;gap:10px;background:radial-gradient(ellipse at center,#28253a,#101016 75%)}
+.showcase-stage img{flex:1;min-height:0;width:100%;height:0;object-fit:contain;filter:none;will-change:auto;border-radius:10px}
+.showcase-topline,.showcase-bottomline{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#c9c0ff;font:700 10px/1.4 monospace;letter-spacing:.08em}.showcase-topline a{color:#f3f1ff;text-underline-offset:3px}
+.showcase-copy{min-width:0}.showcase-copy h3{font-size:clamp(28px,3.8vw,54px)}.showcase-copy p{max-width:56ch}.showcase-stats{margin:22px 0;min-height:66px}.showcase-stat strong{font-size:clamp(17px,2.4vw,27px);white-space:nowrap}.showcase-stat small{display:block;line-height:1.4}.showcase-meter{margin:15px 0}.showcase-meter span{width:20%}.showcase-controls{margin:0}.showcase-hint{font-size:11px;margin:12px 0 20px}
+.load-comparison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,70px);padding:clamp(22px,4vw,46px);border:1px solid #353146;border-radius:24px;background:#111117;align-items:center}.load-comparison h3{font-size:clamp(25px,3vw,39px);letter-spacing:-.045em;margin:12px 0}.load-comparison p{font-size:14px;color:#c3c0d2;line-height:1.7}.load-chart-header,.load-row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:20px;align-items:center}.load-chart-header{font-size:11px;color:#a9a4bb;padding-bottom:8px;border-bottom:1px solid #353146}.load-row{margin:17px 0}.load-name{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}.load-name span,.load-deflection{font-variant-numeric:tabular-nums;color:#c9c0ff}.load-track{position:relative;height:6px;border-radius:6px;background:#302c40}.load-track span{display:block;height:100%;background:#a99bff;border-radius:6px}.load-track i{position:absolute;left:25%;height:12px;top:-3px;width:1px;background:white}.load-deflection{text-align:right;font-size:13px}.load-key{color:#aaa5b8;font-size:11px}
+@media(max-width:900px),(max-height:780px){.showcase-scroll{height:auto}.showcase-sticky{position:static;grid-template-columns:1fr;gap:24px}.showcase-stage{max-height:580px;aspect-ratio:16/10}.showcase-copy h3{font-size:clamp(32px,6vw,48px)}.load-comparison{margin-top:34px}.showcase-hint{font-size:0}.showcase-hint:after{content:"Select a load case to explore.";font-size:11px}}
+@media(max-width:720px){html{scroll-padding-top:125px}.navlinks{justify-content:flex-start;gap:4px;flex-wrap:wrap}.navlinks a,.navlinks button{font-size:11px;padding:6px 8px}.showcase-intro{display:block}.showcase-intro .section-intro{margin-top:14px}.load-comparison{grid-template-columns:1fr}.showcase-stage{aspect-ratio:4/3}.load-chart-header,.load-row{grid-template-columns:minmax(0,1fr) 93px;gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.showcase-scroll{height:auto}.showcase-sticky{position:static}.showcase-meter span{transition:none}}
+:focus-visible{outline:2px solid #c9c0ff;outline-offset:4px}
+</style>
 </head>
-<body><div class="reading-progress" aria-hidden="true"></div>
+<body>
 <a class="skip-link" href="#experience">Skip to projects</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <div id="app">
@@ -471,10 +487,10 @@ header.hero::before, header.hero::after { content: none; }
     <div class="hero-showcase">
       <div class="hero-intro">
         <h1>Aarush Sharma<br><span>Engineer</span></h1>
-        <div class="actions"><a class="btn primary" href="#experience">Explore my work <span aria-hidden="true">↘</span></a><a class="btn primary" href="/resume.html?v=kart-fdr" target="_blank" rel="noopener">View résumé ↗</a><button class="btn secondary about-trigger" type="button" data-open-about aria-haspopup="dialog" aria-controls="aboutModal">About Me <span aria-hidden="true">↗</span></button></div>
+        <div class="actions"><a class="btn primary" href="#experience">Explore my work <span aria-hidden="true">↘</span></a><a class="btn secondary" href="#engineering-showcase">Chassis engineering study ↘</a><a class="btn primary" href="/resume.html?v=kart-fdr" target="_blank" rel="noopener">View résumé ↗</a><button class="btn secondary about-trigger" type="button" data-open-about aria-haspopup="dialog" aria-controls="aboutModal">About Me <span aria-hidden="true">↗</span></button></div>
       </div>
       <section class="hero-gallery" aria-label="Selected project photographs and CAD models" aria-roledescription="carousel">
-        <div class="hero-gallery-top"><span class="hero-gallery-kicker">INTERESTING PHOTOS</span><span class="hero-gallery-counter" aria-live="polite">01 / 18</span></div>
+        <div class="hero-gallery-top"><span class="hero-gallery-kicker">INTERESTING PHOTOS</span><div class="gallery-tools"><button type="button" class="gallery-pause" aria-label="Pause automatic gallery rotation" aria-pressed="false">Pause</button><span class="hero-gallery-counter" aria-live="off">01 / 18</span></div></div>
         <div class="hero-gallery-stage">
           <figure style="--slide-image:url('assets/rocket-recovery-concept.jpg')" class="hero-gallery-slide is-photo is-active"><img src="assets/rocket-recovery-concept.jpg" alt="Rocket recovery system design concept" loading="eager" decoding="async"><figcaption>Rocket Recovery</figcaption></figure>
           <figure style="--slide-image:url('assets/ecocar-innovation-challenge-team-photo.webp')" class="hero-gallery-slide is-photo" aria-hidden="true"><img src="assets/ecocar-innovation-challenge-team-photo.webp" alt="EcoCAR Innovation Challenge team group photo" loading="lazy" decoding="async"></figure>
@@ -540,12 +556,18 @@ header.hero::before, header.hero::after { content: none; }
   </section>
   <div class="section-divider" aria-hidden="true"></div>
 <section id="engineering-showcase" aria-labelledby="showcase-title">
-<div class="kicker">Featured engineering study / 01</div><h2 id="showcase-title">Built to be tested.</h2><p class="section-intro">Explore the final chassis and the simulation results behind the design. Scroll through the study or select a view.</p>
+<div class="showcase-intro"><div><div class="kicker">Engineering case study / 01</div><h2 id="showcase-title">Built to be tested.</h2></div><p class="section-intro">From geometry to load cases. Explore our final chassis design and the finite element simulations behind it.</p></div>
 <div class="showcase-scroll"><div class="showcase-sticky">
-<div class="showcase-stage"><span class="showcase-label">REV-BULL RACING / FDR</span><img id="showcase-image" src="assets/fdr-frame.webp" alt="Final chassis CAD views"><span class="showcase-count" id="showcase-count">01 / 04</span></div>
-<div class="showcase-copy"><div class="kicker" id="showcase-kicker">01 / Geometry</div><h3 id="showcase-heading">The final frame.</h3><p id="showcase-description">A symmetrical AISI 1020 steel chassis, developed in SolidWorks and refined through simulation.</p><div class="showcase-meter" aria-hidden="true"><span id="showcase-meter"></span></div><div class="showcase-controls" aria-label="Select chassis study"><button type="button" aria-pressed="true">Frame</button><button type="button" aria-pressed="false">Static</button><button type="button" aria-pressed="false">Torsion</button><button type="button" aria-pressed="false">Cornering</button></div>
-<div class="showcase-stats"><div class="showcase-stat"><strong>25.66 lb</strong><small>CAD frame mass</small></div><div class="showcase-stat"><strong>1,269</strong><small>lbf·in/° rigidity</small></div><div class="showcase-stat"><strong>2.9</strong><small>Static FOS</small></div></div><button type="button" class="btn secondary" id="showcase-details">Explore full project ↗</button></div>
-</div></div></section>
+<div class="showcase-stage"><div class="showcase-topline"><span>REV-BULL RACING / FDR</span><a id="showcase-full" href="assets/fdr-frame.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full resolution engineering image">Expand ↗</a></div><img id="showcase-image" src="assets/fdr-frame.webp" alt="Final chassis CAD views" loading="lazy" decoding="async"><div class="showcase-bottomline"><span id="showcase-mode">CAD geometry</span><span id="showcase-count">01 / 05</span></div></div>
+<div class="showcase-copy"><div class="kicker" id="showcase-kicker">01 / Geometry</div><h3 id="showcase-heading">The final frame.</h3><p id="showcase-description">A symmetrical AISI 1020 steel chassis, developed in SolidWorks and refined through simulation.</p>
+<div class="showcase-stats" id="showcase-stats"><div class="showcase-stat"><strong>25.66 lb</strong><small>CAD frame mass</small></div><div class="showcase-stat"><strong>68 × 25</strong><small>Frame size (in)</small></div><div class="showcase-stat"><strong>1020</strong><small>AISI steel grade</small></div></div>
+<div class="showcase-meter" aria-hidden="true"><span id="showcase-meter"></span></div><div class="showcase-controls" aria-label="Select chassis study"><button type="button" aria-pressed="true">Frame</button><button type="button" aria-pressed="false">Static</button><button type="button" aria-pressed="false">Torsion</button><button type="button" aria-pressed="false">Braking</button><button type="button" aria-pressed="false">Cornering</button></div>
+<p class="showcase-hint">Scroll to explore, or select a load case.</p><button type="button" class="btn secondary" id="showcase-details">Explore full project ↗</button></div>
+</div></div>
+<div class="load-comparison"><div><div class="kicker">Simulation overview</div><h3>Four load cases. One frame.</h3><p>Compare predicted minimum factors of safety and maximum displacement from the final design review. These are simulation results, not physical test certification.</p><a href="assets/asme-go-kart-team-1-fdr.pdf" class="btn secondary" target="_blank" rel="noopener noreferrer">Read the design review ↗</a></div><div class="load-chart"><div class="load-chart-header"><span>Load case / factor of safety</span><span>Max. displacement</span></div>
+<div class="load-row"><div><div class="load-name"><strong>Static</strong><span>2.9</span></div><div class="load-track" aria-hidden="true"><span style="width:72.5%"></span><i></i></div></div><span class="load-deflection">0.074 in</span></div><div class="load-row"><div><div class="load-name"><strong>Torsion</strong><span>1.5</span></div><div class="load-track" aria-hidden="true"><span style="width:37.5%"></span><i></i></div></div><span class="load-deflection">0.853 in</span></div><div class="load-row"><div><div class="load-name"><strong>Braking</strong><span>2.8</span></div><div class="load-track" aria-hidden="true"><span style="width:70%"></span><i></i></div></div><span class="load-deflection">0.041 in</span></div><div class="load-row"><div><div class="load-name"><strong>Cornering</strong><span>3.4</span></div><div class="load-track" aria-hidden="true"><span style="width:85%"></span><i></i></div></div><span class="load-deflection">0.063 in</span></div>
+<small class="load-key">Reference line: FOS = 1.0 · Bar scale: 0–4</small></div></div>
+</section>
   <section class="section alt" id="skills">
     <div class="section-head"><div><div class="kicker">Tools &amp; approach</div><h2>Building a practical toolkit</h2></div><p class="section-intro">The tools I use to model components, work through technical problems, and communicate ideas.</p></div>
     <div class="skills-grid">
@@ -706,7 +728,7 @@ row.append(link);content.append(title,frame,row);details.append(summary,content)
 }
 brief.hidden=!(p.sections?.length||p.details?.length||p.document);
 gallery.hidden=!p.photos?.length;modal.querySelector('.project-sheet').scrollTop=0;modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');closeButton.focus();}
-document.querySelectorAll('.card[data-project]').forEach(card=>{card.addEventListener('click',()=>openProject(Number(card.dataset.project),card));card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(Number(card.dataset.project),card);}});});
+document.querySelectorAll('.card[data-project]').forEach(card=>{card.addEventListener('click',()=>openProject(Number(card.dataset.project),card));card.addEventListener('keydown',event=>{if(event.target===card&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openProject(Number(card.dataset.project),card);}});});
 closeButton.addEventListener('click',closeModal);document.getElementById('projectBack').addEventListener('click',closeModal);modal.addEventListener('click',event=>{if(event.target===modal)closeModal();});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('is-open'))closeModal();});
 
 modal.addEventListener('keydown',event=>{
@@ -746,7 +768,7 @@ const dots=Array.from(root.querySelectorAll('.hero-gallery-dot'));
 const counter=root.querySelector('.hero-gallery-counter');
 const prev=root.querySelector('.hero-gallery-prev');
 const next=root.querySelector('.hero-gallery-next');
-let current=0,timer=null;
+let current=0,timer=null,userPaused=false;const pause=root.querySelector(".gallery-pause");
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 function show(index){
  current=(index+slides.length)%slides.length;
@@ -755,7 +777,8 @@ function show(index){
  counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
 }
 function stop(){if(timer!==null){window.clearInterval(timer);timer=null;}}
-function start(){stop();if(reduced.matches||document.hidden||root.matches(':hover')||root.contains(document.activeElement))return;timer=window.setInterval(()=>show(current+1),4800);}
+function start(){stop();if(userPaused||reduced.matches||document.hidden||root.matches(':hover')||root.contains(document.activeElement))return;timer=window.setInterval(()=>show(current+1),4800);}
+pause.addEventListener('click',()=>{userPaused=!userPaused;pause.textContent=userPaused?'Play':'Pause';pause.setAttribute('aria-pressed',String(userPaused));pause.setAttribute('aria-label',userPaused?'Resume automatic gallery rotation':'Pause automatic gallery rotation');start();});
 prev.addEventListener('click',()=>{show(current-1);start();});
 next.addEventListener('click',()=>{show(current+1);start();});
 dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start();}));
@@ -769,14 +792,21 @@ show(0);start();
 </script>
 <script>
 (()=>{const root=document.querySelector('#engineering-showcase');if(!root)return;
-const views=[['Geometry','The final frame.','A symmetrical AISI 1020 steel chassis, developed in SolidWorks and refined through simulation.','frame','Final chassis CAD views'],['Static loading','Strength under load.','Static FEA predicts a minimum factor of safety of 2.9 and maximum displacement of 0.074 in.','static','Static FEA results'],['Torsional loading','Engineering stiffness.','A simulated 3,600 lbf·in torque and 2.838° twist give approximately 1,269 lbf·in/° torsional rigidity.','torsion','Torsion FEA results'],['Cornering','Lateral load response.','Cornering FEA predicts a minimum factor of safety of 3.4 and maximum displacement of 0.063 in.','cornering','Cornering FEA results']];
-const $=id=>document.getElementById(id),track=root.querySelector('.showcase-scroll'),buttons=[...root.querySelectorAll('.showcase-controls button')],motion=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:760px)');let current=0,queued=false;
-function render(i){current=i;const v=views[i];$('showcase-image').src='assets/fdr-'+v[3]+'.webp';$('showcase-image').alt=v[4];$('showcase-kicker').textContent='0'+(i+1)+' / '+v[0];$('showcase-heading').textContent=v[1];$('showcase-description').textContent=v[2];$('showcase-count').textContent='0'+(i+1)+' / 04';$('showcase-meter').style.width=(i+1)*25+'%';buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));}
-function update(){queued=false;const max=document.documentElement.scrollHeight-innerHeight;document.querySelector('.reading-progress').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/(max||1)))+')';if(motion.matches||mobile.matches)return;const rect=track.getBoundingClientRect(),span=track.offsetHeight-root.querySelector('.showcase-sticky').offsetHeight;const p=Math.max(0,Math.min(1,(innerHeight*.08-rect.top)/Math.max(1,span)));const i=Math.min(3,Math.floor(p*4));if(i!==current)render(i);$('showcase-image').style.transform='scale('+(1+.055*(p*4-i))+')';}
+const views=[
+['Geometry','The final frame.','A symmetrical AISI 1020 steel chassis, developed in SolidWorks and refined through simulation.','frame','Final chassis CAD views','CAD geometry',[['25.66 lb','CAD frame mass'],['68 × 25','Frame size (in)'],['1020','AISI steel grade']]],
+['Static loading','Strength under load.','The static load case evaluates predicted structural response under the applied loading conditions.','static','Static FEA results','Finite element analysis',[['2.9','Minimum FOS'],['0.074 in','Max. displacement']]],
+['Torsional loading','Engineering stiffness.','A simulated 3,600 lbf·in torque and 2.838° twist give approximately 1,269 lbf·in/° torsional rigidity.','torsion','Torsion FEA results','Finite element analysis',[['1.5','Minimum FOS'],['0.853 in','Max. displacement'],['1,269','lbf·in/° rigidity']]],
+['Braking','Longitudinal loads.','The braking load case evaluates the predicted response of the chassis to longitudinal loading.','braking','Braking FEA results','Finite element analysis',[['2.8','Minimum FOS'],['0.041 in','Max. displacement']]],
+['Cornering','Lateral load response.','The cornering load case evaluates the predicted response of the frame under lateral loading.','cornering','Cornering FEA results','Finite element analysis',[['3.4','Minimum FOS'],['0.063 in','Max. displacement']]]];
+const $=id=>document.getElementById(id),track=root.querySelector('.showcase-scroll'),sticky=root.querySelector('.showcase-sticky'),buttons=[...root.querySelectorAll('.showcase-controls button')],motion=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width:900px), (max-height:780px)');let current=0,queued=false,manualUntil=0;
+const navHeight=()=>document.querySelector('.nav').getBoundingClientRect().height+18;
+function render(i){current=i;const v=views[i],url='assets/fdr-'+v[3]+'.webp';$('showcase-image').src=url;$('showcase-image').alt=v[4];$('showcase-full').href=url;$('showcase-mode').textContent=v[5];$('showcase-kicker').textContent='0'+(i+1)+' / '+v[0];$('showcase-heading').textContent=v[1];$('showcase-description').textContent=v[2];$('showcase-count').textContent='0'+(i+1)+' / 05';$('showcase-meter').style.width=(i+1)*20+'%';$('showcase-stats').replaceChildren(...v[6].map(([value,label])=>{const box=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small');box.className='showcase-stat';strong.textContent=value;small.textContent=label;box.append(strong,small);return box;}));buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));}
+function update(){queued=false;root.style.setProperty('--showcase-top',navHeight()+'px');if(motion.matches||compact.matches||performance.now()<manualUntil)return;const span=track.offsetHeight-sticky.offsetHeight;if(span<=0)return;const p=Math.max(0,Math.min(1,(navHeight()-track.getBoundingClientRect().top)/span));const i=Math.min(views.length-1,Math.floor(p*views.length));if(i!==current)render(i);}
 function queue(){if(!queued){queued=true;requestAnimationFrame(update);}}
-buttons.forEach((b,i)=>b.addEventListener('click',()=>{render(i);if(!mobile.matches&&!motion.matches){const span=track.offsetHeight-root.querySelector('.showcase-sticky').offsetHeight;window.scrollTo({top:scrollY+track.getBoundingClientRect().top-innerHeight*.08+span*(i+.12)/4,behavior:'smooth'});}}));
+buttons.forEach((b,i)=>b.addEventListener('click',()=>{render(i);if(!compact.matches&&!motion.matches){manualUntil=performance.now()+1000;const span=track.offsetHeight-sticky.offsetHeight;window.scrollTo({top:scrollY+track.getBoundingClientRect().top-navHeight()+span*(i+.15)/views.length,behavior:'smooth'});}}));
 $('showcase-details').addEventListener('click',()=>{const card=document.querySelector('.card[data-project="3"]');if(card){openProject(3,$('showcase-details'));document.getElementById('projectArt').innerHTML=card.querySelector('.cad-logos,.organization-logo,svg')?.outerHTML||'';}});
-addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);queue();
+if('IntersectionObserver' in window){const preloader=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){views.slice(1).forEach(v=>{const img=new Image();img.src='assets/fdr-'+v[3]+'.webp';});preloader.disconnect();}},{rootMargin:'300px'});preloader.observe(root);}
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);motion.addEventListener?.('change',queue);compact.addEventListener?.('change',queue);render(0);queue();
 })();
 </script>
 </body>
