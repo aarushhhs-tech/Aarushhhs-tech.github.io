@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="quick-view">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -836,15 +836,115 @@ html{scroll-padding-top:0}
 }
 @media(prefers-reduced-motion:reduce){#compact-mode{display:none}}
 </style>
+<style>
+/* Project walkthrough: short chapters, native links, and a shared sticky index. */
+#app { --chapter-nav: 112px; }
+#app .walk-header { position:sticky; top:0; z-index:100; background:#09090c; }
+#app .walk-header .nav { position:static; }
+#app .walk-progress { background:#09090c; border-bottom:1px solid #302d3b; padding-inline:var(--page-gutter); }
+.walk-progress-inner { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(4px,1vw,14px); max-width:var(--content-max); margin:auto; }
+.walk-progress a { min-height:44px; position:relative; display:flex; align-items:center; justify-content:center; gap:9px; color:#bcb9c9; text-decoration:none; font-size:12px; font-weight:600; touch-action:manipulation; }
+.walk-progress a::after { content:""; position:absolute; inset:auto 0 0; height:2px; background:#b7aaff; transform:scaleX(0); transform-origin:left; }
+.walk-progress a:hover,.walk-progress a[aria-current="location"] { color:#f4f2fa; }
+.walk-progress a[aria-current="location"]::after { transform:scaleX(1); }
+.walk-progress-no { font:650 11px/1 monospace; color:#aaa1be; }
+.walk-progress a[aria-current="location"] .walk-progress-no { color:#c9c0ff; }
+.walk-sr { position:absolute; width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+/* Native fragment navigation and focus both clear the entire two-row header. */
+html { scroll-padding-top:0; scroll-behavior:smooth; }
+#app :is(#portfolio-main,#profile,#go-kart,#experience,#ecocar,#cad-design,#rocketry,#chassis-3d,#kart-3d,#engineering-showcase,#gallery,#skills,#certifications,#contact,#results,.walk-intro,.fea-exhibit) { scroll-margin-top:calc(var(--chapter-nav,112px) + 12px); }
+#app :where(a,button,input,model-viewer,[tabindex]):focus-visible { outline:2px solid #c9c0ff; outline-offset:4px; }
+#app .walk-progress a:focus-visible { outline-offset:-4px; }
+#scrollProgress { width:100%; transform:scaleX(0); transform-origin:left; }
+#app .model-track span { width:100%; transform:scaleX(0); transform-origin:left; transition:transform .16s linear; }
+/* Consistent, full-width section openings. No blank sticky interstitials. */
+#app .walk-intro { width:100%; background:linear-gradient(110deg,#15131c,#09090c 70%); border-block:1px solid #383442; padding:clamp(28px,4.6vw,62px) var(--page-gutter); }
+.walk-intro-inner { max-width:var(--content-max); margin:auto; display:flex; justify-content:space-between; align-items:flex-end; gap:clamp(16px,4vw,48px); }
+.walk-intro-copy { min-width:0; }
+.walk-kicker { font:650 11px/1.4 monospace; letter-spacing:.15em; color:#c9c0ff; }
+#app .walk-intro h2 { font-size:clamp(38px,5.2vw,70px); color:#f4f2fa; letter-spacing:-.06em; line-height:1.03; margin:10px 0 12px; font-weight:700; }
+.walk-summary { color:#d0cbdc; font-size:clamp(15px,1.45vw,18px); max-width:70ch; margin:0; line-height:1.6; }
+.walk-intro .project-role { margin-top:7px; }
+.walk-intro .project-live { margin-top:10px; }
+.walk-tools { list-style:none; display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:18px 0 0; }
+.walk-tools li { padding:6px 10px; border:1px solid #484254; border-radius:6px; color:#d8d2e5; font-size:12px; line-height:1.4; }
+.walk-intro-aside { display:grid; gap:12px; flex:0 0 auto; text-align:right; }
+.walk-intro-aside span { font:650 10px/1.4 monospace; color:#bcb7cb; }
+.walk-intro-aside a { font-size:13px; color:#c9c0ff; text-underline-offset:4px; }
+#app .kart-overview { margin-top:clamp(24px,4vw,48px); }
+#app #experience.project-journey { padding:0 0 20px; }
+#app #experience .journey-heading { position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap; }
+#app #experience>.project-scene { display:block; max-width:none; width:100%; min-height:0; margin:0; padding:0; }
+#app .project-scene-inner { max-width:calc(var(--content-max) + 2 * var(--page-gutter)); margin:auto; padding:clamp(22px,3.4vw,42px) var(--page-gutter) 0; }
+#app .walk-disclosure { display:flex; align-items:center; gap:10px; align-self:flex-end; width:auto; margin:0; padding:8px 0; border:0; min-height:44px; font-size:12px; white-space:nowrap; }
+#app .walk-disclosure[hidden] { display:none; }
+#app .walk-disclosure .scene-icon { width:28px;height:28px; font-size:17px; }
+#app .project-scene:not(.is-open) .project-scene-inner { padding:0; }
+/* Two adjacent-project previews; actual project images, no fabricated thumbnails. */
+.walk-neighbors { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(10px,2vw,24px); max-width:calc(var(--content-max) + 2 * var(--page-gutter)); padding:clamp(20px,3.5vw,44px) var(--page-gutter); margin:auto; }
+.walk-neighbor { display:grid; grid-template-columns:clamp(60px,8vw,112px) minmax(0,1fr) 24px; align-items:center; gap:clamp(10px,1.4vw,18px); padding:12px; min-width:0; min-height:86px; border:1px solid #3c3747; border-radius:var(--gallery-radius); color:#f4f2fa; background:#111017; text-decoration:none; touch-action:manipulation; }
+.walk-neighbor:hover,.walk-neighbor:focus-visible { border-color:#b7aaff; background:#1a1724; }
+.walk-previous { grid-column:1; }
+.walk-next { grid-column:2; }
+.walk-neighbor img { display:block; width:100%; height:auto; aspect-ratio:112 / 76; object-fit:contain; background:#25222e; border-radius:6px; }
+.walk-neighbor-copy { display:grid; gap:5px; min-width:0; }
+.walk-neighbor-copy small { color:#c0b8d5; font-size:11px; }
+.walk-neighbor-copy strong { font-size:clamp(15px,1.6vw,20px); line-height:1.2; overflow-wrap:anywhere; }
+.walk-neighbor-arrow { color:#c9c0ff; font-size:21px; text-align:center; }
+#app .project-end { border:0; padding-bottom:0; }
+#app .walk-steps a { min-height:44px; display:inline-flex; align-items:center; padding:0 8px; text-decoration:none; border-bottom:2px solid transparent; }
+#app .walk-steps a[aria-current="step"] { border-bottom-color:#b7aaff; color:#f4f2fa; }
+#app .walk-step-links { display:flex; gap:8px 16px; flex-wrap:wrap; align-items:center; justify-content:flex-end; }
+.walk-step-links a { color:#c9c0ff; font-size:12px; font-weight:600; min-height:44px; display:inline-flex; align-items:center; text-underline-offset:4px; }
+#app .model-story .model-header,#app .showcase-intro { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:8px 16px; border-top:1px solid #383442; padding-top:20px; }
+#app .walk-step-kicker { color:#c9c0ff; letter-spacing:.11em; }
+#app .walk-steps #compact-mode { min-height:44px; }
+#app .walk-steps #compact-mode[aria-pressed=true] { background:#b7aaff; color:#09090c; }
+/* Content stays visible without JS and with effects off. Only transform/opacity animate. */
+@media(prefers-reduced-motion:no-preference) {
+ html.walk-motion:not(.quick-view) .walk-intro-inner { transition:opacity .55s ease,transform .55s cubic-bezier(.2,.65,.25,1); }
+ html.walk-motion:not(.quick-view) .walk-intro.walk-pending .walk-intro-inner { opacity:0; transform:translateY(14px); }
+ html.walk-motion:not(.quick-view) .walk-intro.walk-pending:focus-within .walk-intro-inner { opacity:1; transform:none; transition:none; }
+ html.walk-motion:not(.quick-view) .walk-progress a::after { transition:transform .22s ease; }
+}
+.quick-view #app .walk-intro-inner,.quick-view #app .reveal { opacity:1; transform:none; transition:none; }
+.quick-view #app .live-dot { animation:none; }
+@media(prefers-reduced-motion:reduce) {
+ html { scroll-behavior:auto!important; }
+ #app .walk-intro-inner,#app .reveal { opacity:1!important; transform:none!important; transition:none!important; }
+ #app .walk-progress a::after,#app .model-track span { transition:none!important; }
+ #app .live-dot { animation:none!important; }
+}
+@media(max-width:600px) {
+ #app { --chapter-nav:140px; }
+ .walk-progress-inner { gap:4px; }
+ .walk-progress a { font-size:11px; gap:4px; }
+ .walk-progress-no { font-size:10px; }
+ .walk-intro-inner { flex-direction:column; align-items:flex-start; gap:12px; }
+ .walk-intro-aside { text-align:left; display:flex; align-items:center; flex-wrap:wrap; }
+ #app .walk-disclosure { align-self:flex-start; }
+ .walk-neighbors { grid-template-columns:1fr; }
+ .walk-previous,.walk-next { grid-column:1; }
+ .walk-neighbor { grid-template-columns:84px minmax(0,1fr) 24px; }
+ #app .walk-step-links { justify-content:flex-start; }
+ #app .walk-steps { gap:6px 10px; }
+ #app .walk-steps a { padding-inline:4px; }
+}
+
+</style>
 </head>
 <body>
-<a class="skip-link" href="#profile">Skip to content</a>
+<a class="skip-link" href="#portfolio-main">Skip to content</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <div id="app">
+  <header class="walk-header">
   <nav class="nav" aria-label="Main navigation">
     <a class="brand" href="#profile" aria-label="Aarush Sharma, home"><span class="mark">AS</span><span class="brand-name">AARUSH SHARMA<small>ENGINEERING PORTFOLIO</small></span></a>
     <div class="navlinks"><a href="#profile">About</a><a href="#go-kart">Go-Kart</a><a href="#experience">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a class="nav-resume" href="/resume.html?v=kart-fdr" target="_blank" rel="noopener">Résumé ↗</a></div>
   </nav>
+<nav class="walk-progress" aria-label="Project progress"><div class="walk-progress-inner" aria-describedby="walk-keyboard"><a href="#go-kart" data-walk-link aria-label="Project 1 of 4: Go-kart chassis"><span class="walk-progress-no">01</span><span>Go-kart</span></a><a href="#ecocar" data-walk-link aria-label="Project 2 of 4: EcoCAR"><span class="walk-progress-no">02</span><span>EcoCAR</span></a><a href="#cad-design" data-walk-link aria-label="Project 3 of 4: CAD &amp; Design"><span class="walk-progress-no">03</span><span>CAD</span></a><a href="#rocketry" data-walk-link aria-label="Project 4 of 4: Rocket Recovery"><span class="walk-progress-no">04</span><span>Rocket</span></a></div><span id="walk-keyboard" class="walk-sr">With a project progress link focused, use left and right arrows or J and K to move between projects. Tab moves normally.</span></nav>
+  </header>
+<main id="portfolio-main" tabindex="-1">
 <section class="personal-chapter" id="profile" aria-labelledby="profile-title"><div class="intro-hero"><div class="intro-main"><div class="intro-eyebrow">TEXAS A&amp;M UNIVERSITY · CLASS OF 2030</div>
 <h1 id="profile-title">Aarush<br>Sharma<span>.</span></h1>
 <p class="intro-role">General Engineering · Vehicle design</p>
@@ -858,9 +958,9 @@ html{scroll-padding-top:0}
 <div><small>MIN. FACTOR OF SAFETY</small><strong>1.5 · Torsion</strong></div>
 <a href="#results" class="reach">Compare results ↓</a>
 </div></section>
-<div class="project-transition" id="project-intro-01" data-project-transition aria-hidden="true"><div class="project-transition-screen"><div class="project-transition-title"><span>PROJECT 01 / 04</span><strong>Go-Kart Project</strong><span class="project-live"><i class="live-dot" aria-hidden="true"></i> Currently working on</span><i></i></div></div></div>
-<section id="go-kart" class="featured-project" aria-labelledby="go-kart-title"><div class="project-titlebar"><div><div class="kicker">01 / FEATURED PROJECT · ASME</div><h2 id="go-kart-title">Go-kart chassis</h2><p class="project-role">American Society of Mechanical Engineers · Chassis subteam member</p><span class="project-live"><i class="live-dot" aria-hidden="true"></i> Currently working on</span></div><div class="titlebar-links"><span>DESIGN PROJECT / 2026</span><a href="#results">Compare loads ↓</a></div></div><div class="kart-overview"><div class="kart-overview-visual"><a href="assets/fdr-kart.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full go-kart assembly drawing"><img src="assets/fdr-kart.webp" alt="Final go-kart CAD assembly" loading="lazy" decoding="async"><span>FINAL ASSEMBLY / CAD ↗</span></a></div><div class="kart-overview-copy"><div class="kicker">MY CONTRIBUTION</div><h3>Designing around the driver</h3><p>Our team used pedal reach and steering wheel height to lay out the cockpit. I helped model the steel frame in SOLIDWORKS, simulate four load cases and present the results at our final design review.</p><div class="overview-stats"><div><strong>25.66 lb</strong><span>Frame CAD mass</span></div><div><strong>4</strong><span>FEA load cases</span></div></div><div class="overview-actions"><a class="btn primary" href="#chassis-3d">Explore 3D ↓</a><a class="btn secondary" href="assets/asme-go-kart-team-1-fdr.pdf" target="_blank" rel="noopener noreferrer">FDR report ↗</a></div><span class="overview-note">Final design and simulations are team outputs.</span></div></div><div class="project-chapters"><a href="#chassis-3d">01 Chassis</a><a href="#kart-3d">02 Full kart</a><a href="#engineering-showcase">03 FEA</a><a href="#project-intro-02">Next project ↓</a><button id="compact-mode" data-quick-view type="button" aria-pressed="false">Enable scroll effects</button></div><section class="model-story" id="chassis-3d" data-model-story="frame" data-src="assets/ChassisUpdated_V4.5.glb" aria-labelledby="chassis-3d-title"><div class="model-chapter"><div class="model-sticky"><div class="model-header"><div><div class="kicker">01 / FRAME</div><h2 id="chassis-3d-title">The chassis.</h2></div><a class="story-next" href="#kart-3d">Full kart ↓</a></div><div class="model-stage"><img class="model-poster" src="assets/fdr-frame.webp" alt="Final chassis CAD views" loading="eager" decoding="async"><model-viewer class="story-model" alt="Interactive 3D bare chassis" camera-orbit="35deg 65deg 92%" field-of-view="30deg" interpolation-decay="85" min-camera-orbit="auto 20deg 45%" max-camera-orbit="auto 160deg 220%" shadow-intensity="0.35" shadow-softness="1" exposure="1" environment-image="neutral" interaction-prompt="none" camera-controls touch-action="pan-y" loading="eager"></model-viewer><div class="model-overlay"><span>GO-KART PROJECT / CAD</span><span class="story-angle">CAD</span></div><div class="model-loading" role="status" hidden>Loading 3D…</div></div><div class="model-footer"><div class="model-caption"><strong>25.66 lb</strong><span>AISI 1020 · 68 × 25 in</span></div><div class="model-actions"><span class="story-hint">CAD preview</span><button type="button" class="story-inspect" aria-pressed="false" hidden>Inspect</button><button type="button" class="story-reset" hidden>Reset</button><button type="button" class="story-full" hidden>Full screen</button></div></div><div class="model-track" aria-hidden="true"><span></span></div></div></div></section><section class="model-story" id="kart-3d" data-model-story="kart" data-src="assets/V5_Assembly.glb" aria-labelledby="kart-3d-title"><div class="model-chapter"><div class="model-sticky"><div class="model-header"><div><div class="kicker">02 / ASSEMBLY</div><h2 id="kart-3d-title">The complete kart.</h2></div><a class="story-next" href="#engineering-showcase">FEA ↓</a></div><div class="model-stage"><img class="model-poster" src="assets/fdr-kart.webp" alt="Full kart CAD view" loading="lazy" decoding="async"><model-viewer class="story-model" alt="Interactive 3D complete go-kart" camera-orbit="35deg 65deg 92%" field-of-view="30deg" interpolation-decay="85" min-camera-orbit="auto 20deg 45%" max-camera-orbit="auto 160deg 220%" shadow-intensity="0.35" shadow-softness="1" exposure="1" environment-image="neutral" interaction-prompt="none" camera-controls touch-action="pan-y" loading="eager"></model-viewer><div class="model-overlay"><span>GO-KART PROJECT / CAD</span><span class="story-angle">CAD</span></div><div class="model-loading" role="status" hidden>Loading 3D…</div></div><div class="model-footer"><div class="model-caption"><strong>154 ± 5 lb</strong><span>Estimated mass · 69 × 40.5 in</span></div><div class="model-actions"><span class="story-hint">CAD preview</span><button type="button" class="story-inspect" aria-pressed="false" hidden>Inspect</button><button type="button" class="story-reset" hidden>Reset</button><button type="button" class="story-full" hidden>Full screen</button></div></div><div class="model-track" aria-hidden="true"><span></span></div></div></div></section><section id="engineering-showcase" aria-labelledby="showcase-title">
-<div class="showcase-intro"><div><div class="kicker">03 / ANALYSIS</div><h2 id="showcase-title">Engineering analysis.</h2></div></div>
+
+<section id="go-kart" class="featured-project" tabindex="-1" data-walk-project aria-labelledby="go-kart-title"><header class="walk-intro" id="project-intro-01" data-walk-reveal><div class="walk-intro-inner"><div class="walk-intro-copy"><div class="walk-kicker">PROJECT 01 / 04</div><h2 id="go-kart-title">Go-kart chassis</h2><p class="walk-summary">Team chassis design · CAD &amp; structural analysis</p><p class="project-role">American Society of Mechanical Engineers · Chassis subteam member</p><span class="project-live"><i class="live-dot" aria-hidden="true"></i> Currently working on</span><ul class="walk-tools" aria-label="Tools used"><li>SOLIDWORKS</li><li>SOLIDWORKS Simulation</li></ul></div><div class="walk-intro-aside"><span>DESIGN PROJECT / 2026</span><a href="#results">Compare loads ↓</a></div></div></header><div class="kart-overview"><div class="kart-overview-visual"><a href="assets/fdr-kart.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full go-kart assembly drawing"><img src="assets/fdr-kart.webp" alt="Final go-kart CAD assembly" loading="lazy" decoding="async"><span>FINAL ASSEMBLY / CAD ↗</span></a></div><div class="kart-overview-copy"><div class="kicker">MY CONTRIBUTION</div><h3>Designing around the driver</h3><p>Our team used pedal reach and steering wheel height to lay out the cockpit. I helped model the steel frame in SOLIDWORKS, simulate four load cases and present the results at our final design review.</p><div class="overview-stats"><div><strong>25.66 lb</strong><span>Frame CAD mass</span></div><div><strong>4</strong><span>FEA load cases</span></div></div><div class="overview-actions"><a class="btn primary" href="#chassis-3d">Explore 3D ↓</a><a class="btn secondary" href="assets/asme-go-kart-team-1-fdr.pdf" target="_blank" rel="noopener noreferrer">FDR report ↗</a></div><span class="overview-note">Final design and simulations are team outputs.</span></div></div><nav class="project-chapters walk-steps" aria-label="Go-kart walkthrough"><a href="#chassis-3d" data-walk-step>01 Chassis</a><a href="#kart-3d" data-walk-step>02 Full kart</a><a href="#engineering-showcase" data-walk-step>03 FEA</a><button id="compact-mode" data-quick-view type="button" aria-pressed="true">Disable scroll effects</button></nav><section class="model-story" id="chassis-3d" tabindex="-1" data-model-story="frame" data-src="assets/ChassisUpdated_V4.5.glb" aria-labelledby="chassis-3d-title"><div class="model-chapter"><div class="model-sticky"><div class="model-header"><div><div class="kicker walk-step-kicker">STEP 01 / 03 · FRAME</div><h2 id="chassis-3d-title">The chassis.</h2></div><nav class="walk-step-links" aria-label="Chassis step navigation"><a href="#kart-3d">Next: Full kart ↓</a></nav></div><div class="model-stage"><img class="model-poster" src="assets/fdr-frame.webp" alt="Final chassis CAD views" loading="eager" decoding="async"><model-viewer class="story-model" alt="Interactive 3D bare chassis" camera-orbit="35deg 65deg 92%" field-of-view="30deg" interpolation-decay="85" min-camera-orbit="auto 20deg 45%" max-camera-orbit="auto 160deg 220%" shadow-intensity="0.35" shadow-softness="1" exposure="1" environment-image="neutral" interaction-prompt="none" camera-controls touch-action="pan-y" loading="eager"></model-viewer><div class="model-overlay"><span>GO-KART PROJECT / CAD</span><span class="story-angle">CAD</span></div><div class="model-loading" role="status" hidden>Loading 3D…</div></div><div class="model-footer"><div class="model-caption"><strong>25.66 lb</strong><span>AISI 1020 · 68 × 25 in</span></div><div class="model-actions"><span class="story-hint">CAD preview</span><button type="button" class="story-inspect" aria-pressed="false" hidden>Inspect</button><button type="button" class="story-reset" hidden>Reset</button><button type="button" class="story-full" hidden>Full screen</button></div></div><div class="model-track" aria-hidden="true"><span></span></div></div></div></section><section class="model-story" id="kart-3d" tabindex="-1" data-model-story="kart" data-src="assets/V5_Assembly.glb" aria-labelledby="kart-3d-title"><div class="model-chapter"><div class="model-sticky"><div class="model-header"><div><div class="kicker walk-step-kicker">STEP 02 / 03 · ASSEMBLY</div><h2 id="kart-3d-title">The complete kart.</h2></div><nav class="walk-step-links" aria-label="Full kart step navigation"><a href="#chassis-3d">↑ Chassis</a><a href="#engineering-showcase">Next: FEA ↓</a></nav></div><div class="model-stage"><img class="model-poster" src="assets/fdr-kart.webp" alt="Full kart CAD view" loading="lazy" decoding="async"><model-viewer class="story-model" alt="Interactive 3D complete go-kart" camera-orbit="35deg 65deg 92%" field-of-view="30deg" interpolation-decay="85" min-camera-orbit="auto 20deg 45%" max-camera-orbit="auto 160deg 220%" shadow-intensity="0.35" shadow-softness="1" exposure="1" environment-image="neutral" interaction-prompt="none" camera-controls touch-action="pan-y" loading="eager"></model-viewer><div class="model-overlay"><span>GO-KART PROJECT / CAD</span><span class="story-angle">CAD</span></div><div class="model-loading" role="status" hidden>Loading 3D…</div></div><div class="model-footer"><div class="model-caption"><strong>154 ± 5 lb</strong><span>Estimated mass · 69 × 40.5 in</span></div><div class="model-actions"><span class="story-hint">CAD preview</span><button type="button" class="story-inspect" aria-pressed="false" hidden>Inspect</button><button type="button" class="story-reset" hidden>Reset</button><button type="button" class="story-full" hidden>Full screen</button></div></div><div class="model-track" aria-hidden="true"><span></span></div></div></div></section><section id="engineering-showcase" tabindex="-1" aria-labelledby="showcase-title">
+<div class="showcase-intro"><div><div class="kicker walk-step-kicker">STEP 03 / 03 · ANALYSIS</div><h2 id="showcase-title">Engineering analysis.</h2></div><nav class="walk-step-links" aria-label="Analysis step navigation"><a href="#kart-3d">↑ Full kart</a></nav></div>
 <div class="fea-vertical"><nav class="fea-index" aria-label="Analysis sections"><a href="#fea-frame">Frame</a><a href="#fea-static">Static</a><a href="#fea-torsion">Torsion</a><a href="#fea-braking">Braking</a><a href="#fea-cornering">Cornering</a></nav><article class="fea-exhibit" id="fea-frame" aria-labelledby="fea-title-frame"><figure class="fea-visual"><div class="fea-image-meta"><span>01 / 05 · CAD GEOMETRY</span><a href="assets/fdr-frame.webp" target="_blank" rel="noopener noreferrer" aria-label="Expand Final chassis CAD views">Expand ↗</a></div><a href="assets/fdr-frame.webp" target="_blank" rel="noopener noreferrer"><img src="assets/fdr-frame.webp" alt="Final chassis CAD views" loading="lazy" decoding="async"></a></figure><div class="fea-text"><div class="kicker">Geometry</div><h3 id="fea-title-frame">Final frame.</h3><div class="fea-metrics"><div><strong>25.66 lb</strong><span>CAD frame mass</span></div><div><strong>68 × 25 in</strong><span>Frame dimensions</span></div><div><strong>AISI 1020</strong><span>Steel grade</span></div></div></div></article>
 <article class="fea-exhibit" id="fea-static" aria-labelledby="fea-title-static"><figure class="fea-visual"><div class="fea-image-meta"><span>02 / 05 · SOLIDWORKS SIMULATION</span><a href="assets/fdr-static.webp" target="_blank" rel="noopener noreferrer" aria-label="Expand Static load FEA results">Expand ↗</a></div><a href="assets/fdr-static.webp" target="_blank" rel="noopener noreferrer"><img src="assets/fdr-static.webp" alt="Static load FEA results" loading="lazy" decoding="async"></a></figure><div class="fea-text"><div class="kicker">Static loading</div><h3 id="fea-title-static">Static load.</h3><div class="fea-metrics"><div><strong>2.9</strong><span>Minimum FOS</span></div><div><strong>0.074 in</strong><span>Max. displacement</span></div></div></div></article>
 <article class="fea-exhibit" id="fea-torsion" aria-labelledby="fea-title-torsion"><figure class="fea-visual"><div class="fea-image-meta"><span>03 / 05 · SOLIDWORKS SIMULATION</span><a href="assets/fdr-torsion.webp" target="_blank" rel="noopener noreferrer" aria-label="Expand Torsional load FEA results">Expand ↗</a></div><a href="assets/fdr-torsion.webp" target="_blank" rel="noopener noreferrer"><img src="assets/fdr-torsion.webp" alt="Torsional load FEA results" loading="lazy" decoding="async"></a></figure><div class="fea-text"><div class="kicker">Torsional loading</div><h3 id="fea-title-torsion">Torsional load.</h3><p class="fea-note">3,600 lbf·in / 2.838°</p><div class="fea-metrics"><div><strong>1.5</strong><span>Minimum FOS</span></div><div><strong>0.853 in</strong><span>Max. displacement</span></div><div><strong>1,269</strong><span>lbf·in/° rigidity</span></div></div></div></article>
@@ -872,7 +972,7 @@ html{scroll-padding-top:0}
 <small class="load-key">Reference line: FOS = 1.0 · Bar scale: 0–4</small></div></div>
 <div class="rigidity-tool"><div><h3>Torsional rigidity</h3><p>FDR inputs · Calculation only</p><div class="rigidity-formula">K = T / θ</div></div><div class="rigidity-panel"><div class="rigidity-inputs"><label for="rigidity-torque">Applied torque (lbf·in)<input id="rigidity-torque" type="number" min="0" max="100000000" step="any" value="3600" inputmode="decimal"></label><label for="rigidity-angle">Angular deflection (°)<input id="rigidity-angle" type="number" min="0.000001" max="360" step="any" value="2.838" inputmode="decimal"></label></div><div class="rigidity-result"><span>Rigidity</span><output id="rigidity-output" for="rigidity-torque rigidity-angle" aria-live="polite">1,268.5</output><small>lbf·in/°</small></div><button type="button" class="btn secondary" id="rigidity-reset">Reset</button></div></div>
 </section>
-<div class="project-end"><button type="button" class="btn secondary" data-open-project="3">Full project ↗</button><a href="#project-intro-02">Next project ↓</a></div></section><section class="section project-journey" id="experience" aria-labelledby="more-projects"><div class="section-head journey-heading"><div><h2 id="more-projects">More projects.</h2></div></div><div class="project-transition" id="project-intro-02" data-project-transition aria-hidden="true"><div class="project-transition-screen"><div class="project-transition-title"><span>PROJECT 02 / 04</span><strong>EcoCAR</strong><span class="project-live"><i class="live-dot" aria-hidden="true"></i> Currently working on</span><i></i></div></div></div><article class="project-scene" id="ecocar" data-project-scene><div class="project-scene-inner"><button class="scene-toggle" type="button" aria-expanded="false" aria-controls="ecocar-content"><span class="scene-number">02</span><span class="scene-heading">EcoCAR</span><span class="project-live"><i class="live-dot" aria-hidden="true"></i> Currently working on</span><span class="scene-icon" aria-hidden="true">+</span></button><div class="scene-content" id="ecocar-content" inert><div class="eco-feature"><figure class="eco-photo"><img src="assets/ecocar-innovation-challenge-team-photo.webp" alt="Texas A&amp;M EcoCAR Innovation Challenge team photograph" loading="lazy" decoding="async"><figcaption>TEXAS A&amp;M / ECOCAR</figcaption></figure><div class="eco-info"><div class="eco-wordmark">Eco<span>CAR</span><small>INNOVATION CHALLENGE</small></div><p class="eco-new">I’m learning how to represent a hybrid vehicle’s powertrain in MATLAB and Simulink, from the propulsion components to the wheels.</p><div class="eco-role"><span>01 / TEAM</span><strong>Propulsion Control &amp; Modeling</strong></div><div class="eco-role"><span>02 / TEAM</span><strong>VHI</strong></div><div class="eco-tools"><span>MATLAB</span><span>Simulink</span><span>Vehicle systems</span></div><div class="eco-links"><button type="button" class="btn secondary scene-details" data-open-project="2">Details ↗</button><a href="https://ecocar.tamu.edu/" target="_blank" rel="noopener noreferrer">Team website ↗</a></div></div></div></div></div></article><div class="project-transition" id="project-intro-03" data-project-transition aria-hidden="true"><div class="project-transition-screen"><div class="project-transition-title"><span>PROJECT 03 / 04</span><strong>CAD &amp; Design</strong><i></i></div></div></div><article class="project-scene" id="cad-design" data-project-scene><div class="project-scene-inner"><button class="scene-toggle" type="button" aria-expanded="false" aria-controls="cad-design-content"><span class="scene-number">03</span><span class="scene-heading">CAD &amp; Design</span><span class="scene-icon" aria-hidden="true">+</span></button><div class="scene-content" id="cad-design-content" inert><div class="scene-visuals two-images"><img src="assets/solidworks-rounded-shell-practice.png" alt="Rounded shell CAD model" loading="lazy" decoding="async"><img src="assets/solidworks-vessel-practice.png" alt="Handled vessel CAD model" loading="lazy" decoding="async"></div><div class="scene-info"><div><h3>Part &amp; assembly modeling</h3><p>SOLIDWORKS · Fusion 360</p></div><button type="button" class="btn secondary scene-details" data-open-project="1">Details ↗</button></div></div></div></article><div class="project-transition" id="project-intro-04" data-project-transition aria-hidden="true"><div class="project-transition-screen"><div class="project-transition-title"><span>PROJECT 04 / 04</span><strong>Rocket Recovery</strong><i></i></div></div></div><article class="project-scene" id="rocketry" data-project-scene><div class="project-scene-inner"><button class="scene-toggle" type="button" aria-expanded="false" aria-controls="rocketry-content"><span class="scene-number">04</span><span class="scene-heading">Rocket Recovery</span><span class="scene-icon" aria-hidden="true">+</span></button><div class="scene-content" id="rocketry-content" inert><div class="rocket-display"><div class="rocket-brand"><img src="assets/american-rocketry-challenge-logo.png" alt="American Rocketry Challenge" loading="lazy" decoding="async"><span>RECOVERY SYSTEMS</span></div><a class="rocket-art" href="assets/rocket-recovery-concept.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full rocket recovery CAD image"><img src="assets/rocket-recovery-concept.jpg" alt="Exploded CAD view of rocket recovery assembly" loading="lazy" decoding="async"><span>CAD / EXPLODED VIEW ↗</span></a></div><div class="scene-info"><div><h3>Payload recovery · Shock-cord CAD</h3><p>Fusion 360 · Recovery systems</p></div><button type="button" class="btn secondary scene-details" data-open-project="0">Details ↗</button></div></div></div></article></section><div hidden aria-hidden="true" id="project-sources"><article class="card project-source" tabindex="-1" aria-label="Open Rocket Recovery Systems project details" data-project="0">
+<div class="project-end"><button type="button" class="btn secondary" data-open-project="3">Full project ↗</button></div><nav class="walk-neighbors" aria-label="Adjacent projects"><a class="walk-neighbor walk-next" href="#ecocar"><img src="assets/ecocar-innovation-challenge-team-photo.webp" alt="" width="112" height="76" loading="lazy" decoding="async"><span class="walk-neighbor-copy"><small>Next project · 02</small><strong>EcoCAR</strong></span><span class="walk-neighbor-arrow" aria-hidden="true">→</span></a></nav></section><section class="section project-journey" id="experience" aria-labelledby="more-projects"><div class="section-head journey-heading"><div><h2 id="more-projects">More projects.</h2></div></div><article class="project-scene is-open" id="ecocar" data-project-scene data-walk-project tabindex="-1" aria-labelledby="ecocar-title"><header class="walk-intro" id="project-intro-02" data-walk-reveal><div class="walk-intro-inner"><div class="walk-intro-copy"><div class="walk-kicker">PROJECT 02 / 04</div><h2 id="ecocar-title">EcoCAR</h2><p class="walk-summary">I’m learning how to represent a hybrid vehicle’s powertrain in MATLAB and Simulink, from the propulsion components to the wheels.</p><span class="project-live"><i class="live-dot" aria-hidden="true"></i> Currently working on</span><ul class="walk-tools" aria-label="Tools used"><li>MATLAB</li><li>Simulink</li></ul></div><button class="scene-toggle walk-disclosure" type="button" aria-expanded="true" aria-controls="ecocar-content" hidden><span class="walk-disclosure-label">Hide overview</span><span class="scene-icon" aria-hidden="true">−</span></button></div></header><div class="project-scene-inner"><div class="scene-content" id="ecocar-content"><div class="eco-feature"><figure class="eco-photo"><img src="assets/ecocar-innovation-challenge-team-photo.webp" alt="Texas A&amp;M EcoCAR Innovation Challenge team photograph" loading="lazy" decoding="async"><figcaption>TEXAS A&amp;M / ECOCAR</figcaption></figure><div class="eco-info"><div class="eco-wordmark">Eco<span>CAR</span><small>INNOVATION CHALLENGE</small></div><div class="eco-role"><span>01 / TEAM</span><strong>Propulsion Control &amp; Modeling</strong></div><div class="eco-role"><span>02 / TEAM</span><strong>VHI</strong></div><div class="eco-tools"><span>MATLAB</span><span>Simulink</span><span>Vehicle systems</span></div><div class="eco-links"><button type="button" class="btn secondary scene-details" data-open-project="2">Details ↗</button><a href="https://ecocar.tamu.edu/" target="_blank" rel="noopener noreferrer">Team website ↗</a></div></div></div></div></div><nav class="walk-neighbors" aria-label="Adjacent projects"><a class="walk-neighbor walk-previous" href="#go-kart"><img src="assets/fdr-kart.webp" alt="" width="112" height="76" loading="lazy" decoding="async"><span class="walk-neighbor-copy"><small>Previous project · 01</small><strong>Go-kart chassis</strong></span><span class="walk-neighbor-arrow" aria-hidden="true">←</span></a><a class="walk-neighbor walk-next" href="#cad-design"><img src="assets/solidworks-rounded-shell-practice.png" alt="" width="112" height="76" loading="lazy" decoding="async"><span class="walk-neighbor-copy"><small>Next project · 03</small><strong>CAD &amp; Design</strong></span><span class="walk-neighbor-arrow" aria-hidden="true">→</span></a></nav></article><article class="project-scene is-open" id="cad-design" data-project-scene data-walk-project tabindex="-1" aria-labelledby="cad-design-title"><header class="walk-intro" id="project-intro-03" data-walk-reveal><div class="walk-intro-inner"><div class="walk-intro-copy"><div class="walk-kicker">PROJECT 03 / 04</div><h2 id="cad-design-title">CAD &amp; Design</h2><p class="walk-summary">Part &amp; assembly modeling</p><ul class="walk-tools" aria-label="Tools used"><li>SOLIDWORKS</li><li>Fusion 360</li></ul></div><button class="scene-toggle walk-disclosure" type="button" aria-expanded="true" aria-controls="cad-design-content" hidden><span class="walk-disclosure-label">Hide overview</span><span class="scene-icon" aria-hidden="true">−</span></button></div></header><div class="project-scene-inner"><div class="scene-content" id="cad-design-content"><div class="scene-visuals two-images"><img src="assets/solidworks-rounded-shell-practice.png" alt="Rounded shell CAD model" loading="lazy" decoding="async"><img src="assets/solidworks-vessel-practice.png" alt="Handled vessel CAD model" loading="lazy" decoding="async"></div><div class="scene-info"><div><h3>Part &amp; assembly modeling</h3><p>SOLIDWORKS · Fusion 360</p></div><button type="button" class="btn secondary scene-details" data-open-project="1">Details ↗</button></div></div></div><nav class="walk-neighbors" aria-label="Adjacent projects"><a class="walk-neighbor walk-previous" href="#ecocar"><img src="assets/ecocar-innovation-challenge-team-photo.webp" alt="" width="112" height="76" loading="lazy" decoding="async"><span class="walk-neighbor-copy"><small>Previous project · 02</small><strong>EcoCAR</strong></span><span class="walk-neighbor-arrow" aria-hidden="true">←</span></a><a class="walk-neighbor walk-next" href="#rocketry"><img src="assets/rocket-recovery-concept.jpg" alt="" width="112" height="76" loading="lazy" decoding="async"><span class="walk-neighbor-copy"><small>Next project · 04</small><strong>Rocket Recovery</strong></span><span class="walk-neighbor-arrow" aria-hidden="true">→</span></a></nav></article><article class="project-scene is-open" id="rocketry" data-project-scene data-walk-project tabindex="-1" aria-labelledby="rocketry-title"><header class="walk-intro" id="project-intro-04" data-walk-reveal><div class="walk-intro-inner"><div class="walk-intro-copy"><div class="walk-kicker">PROJECT 04 / 04</div><h2 id="rocketry-title">Rocket Recovery</h2><p class="walk-summary">Payload recovery · Shock-cord CAD</p><ul class="walk-tools" aria-label="Tools used"><li>Fusion 360</li></ul></div><button class="scene-toggle walk-disclosure" type="button" aria-expanded="true" aria-controls="rocketry-content" hidden><span class="walk-disclosure-label">Hide overview</span><span class="scene-icon" aria-hidden="true">−</span></button></div></header><div class="project-scene-inner"><div class="scene-content" id="rocketry-content"><div class="rocket-display"><div class="rocket-brand"><img src="assets/american-rocketry-challenge-logo.png" alt="American Rocketry Challenge" loading="lazy" decoding="async"><span>RECOVERY SYSTEMS</span></div><a class="rocket-art" href="assets/rocket-recovery-concept.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full rocket recovery CAD image"><img src="assets/rocket-recovery-concept.jpg" alt="Exploded CAD view of rocket recovery assembly" loading="lazy" decoding="async"><span>CAD / EXPLODED VIEW ↗</span></a></div><div class="scene-info"><div><h3>Payload recovery · Shock-cord CAD</h3><p>Fusion 360 · Recovery systems</p></div><button type="button" class="btn secondary scene-details" data-open-project="0">Details ↗</button></div></div></div><nav class="walk-neighbors" aria-label="Adjacent projects"><a class="walk-neighbor walk-previous" href="#cad-design"><img src="assets/solidworks-rounded-shell-practice.png" alt="" width="112" height="76" loading="lazy" decoding="async"><span class="walk-neighbor-copy"><small>Previous project · 03</small><strong>CAD &amp; Design</strong></span><span class="walk-neighbor-arrow" aria-hidden="true">←</span></a></nav></article></section><div hidden aria-hidden="true" id="project-sources"><article class="card project-source" tabindex="-1" aria-label="Open Rocket Recovery Systems project details" data-project="0">
         <div class="card-visual"><span class="visual-label">Recovery · CAD · Testing</span><img class="organization-logo" src="assets/american-rocketry-challenge-logo.png" alt="American Rocketry Challenge logo" width="240" height="160" loading="lazy" decoding="async"></div>
         <div class="card-body"><div class="card-top"><span class="status">Completed</span><span class="open-indicator" aria-hidden="true">↗</span></div><h3>Rocket Recovery Systems</h3><p>Payload recovery and shock-cord CAD.</p><div class="tags"><span class="tag">Fusion 360</span><span class="tag">Recovery systems</span><span class="tag">Team design</span></div></div>
       </article><article class="card project-source" tabindex="-1" aria-label="Open Mechanical CAD and Design Practice project details" data-project="1">
@@ -924,6 +1024,7 @@ html{scroll-padding-top:0}
   </section>
 <section class="section certifications" id="certifications" aria-labelledby="certifications-title"><div class="section-head"><div><h2 id="certifications-title">Certifications.</h2></div></div><div class="credential-row"><div class="credential-brand"><img src="assets/matlab-logo.png" alt="" loading="lazy" decoding="async"></div><div class="credential-copy"><div class="kicker">MATHWORKS</div><h3>MATLAB Onramp</h3><p>July 2026 · Completed</p></div><a class="btn secondary" href="assets/matlab-onramp-certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div><div class="credential-row" style="margin-top:12px"><div class="credential-brand"><img src="assets/matlab-logo.png" alt="" loading="lazy" decoding="async"></div><div class="credential-copy"><div class="kicker">MATHWORKS</div><h3>Simulink Onramp</h3><p>December 2026 · Completed · 3 hours 10 minutes</p></div></div></section>
   <section class="cta" id="contact"><div><div class="eyebrow">CONTACT</div><h2>Let’s connect.</h2><p>College Station, TX</p><p><a href="mailto:aarush_2730@tamu.edu">aarush_2730@tamu.edu</a><br><a href="tel:+14695585428">469-558-5428</a></p></div><div class="actions"><a class="btn secondary" href="https://www.linkedin.com/in/aarushsharma2730/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="btn primary" href="/resume.html?v=kart-fdr" target="_blank" rel="noopener">View résumé ↗</a><a class="btn secondary" href="mailto:aarush_2730@tamu.edu">Email me ↗</a></div></section>
+</main>
   <footer><span>© <span id="year">2026</span> Aarush Sharma · Engineering Portfolio</span><span></span></footer>
 </div>
 <div class="project-modal" id="projectModal" aria-hidden="true"><section class="project-sheet" role="dialog" aria-modal="true" aria-labelledby="projectTitle"><div class="project-sheet-visual"><span class="visual-label" id="projectCategory">PROJECT DETAILS</span><div id="projectArt" aria-hidden="true"></div></div><div class="project-sheet-body"><div class="project-sheet-head"><div><div class="kicker" id="projectStatus">PROJECT</div><h2 id="projectTitle">Project title</h2></div><button class="close-project" type="button" aria-label="Close project details">×</button></div><p class="detail-copy" id="projectDescription"></p><div id="projectBrief" hidden></div><div class="project-gallery" id="projectGallery" aria-label="Project photos" hidden></div><h3 class="detail-heading">Tools &amp; focus</h3><div class="tags" id="projectTags"></div><div class="detail-note" id="projectNote"></div><div class="actions"><button class="btn primary" id="projectBack" type="button">← Back to all projects</button></div></div></section></div>
@@ -931,7 +1032,7 @@ html{scroll-padding-top:0}
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 const progress=document.getElementById('scrollProgress');
-const updateProgress=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+'%';};
+const updateProgress=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.transform='scaleX('+Math.max(0,Math.min(1,max>0?window.scrollY/max:0))+')';};
 window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
 const revealTargets=document.querySelectorAll('.section-head,.card,.skill,.timeline,.cta');
 revealTargets.forEach(el=>el.classList.add('reveal'));
@@ -1042,10 +1143,7 @@ const first=focusable[0],last=focusable[focusable.length-1];
 if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
 else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
 });
-if('IntersectionObserver' in window){
-const navObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){document.querySelectorAll('.navlinks a').forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}});},{rootMargin:'-15% 0px -45% 0px'});
-document.querySelectorAll('section[id]').forEach(section=>navObserver.observe(section));
-}
+
 
 const aboutModal=document.getElementById('aboutModal');
 let aboutTrigger=null;
@@ -1109,28 +1207,145 @@ function controls(){inspect.hidden=!ready||!canScroll()||!manual;reset.hidden=!r
 function fallback(){ready=false;root.classList.remove('has-model');stage.classList.remove('is-ready');$('.model-loading').hidden=true;hint.textContent='CAD preview';controls();}
 async function start(){if(started)return;started=true;$('.model-loading').hidden=false;try{await library();viewer.src=root.dataset.src;}catch(e){fallback();}}
 viewer.addEventListener('load',()=>{ready=true;root.classList.add('has-model');stage.classList.add('is-ready');$('.model-loading').hidden=true;setManual(!canScroll());controls();schedule();});viewer.addEventListener('error',fallback);
-function update(){const top=document.querySelector('.nav').getBoundingClientRect().height+14;root.style.setProperty('--model-top',top+'px');if(!ready||!canScroll())return;if(manual&&!dragging&&!document.fullscreenElement&&Math.abs(scrollY-manualY)>65)setManual(false);if(manual)return;const r=chapter.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const travel=chapter.offsetHeight-sticky.offsetHeight,p=Math.max(0,Math.min(1,(top-r.top)/Math.max(1,travel)));viewer.cameraOrbit=(35+360*p).toFixed(2)+'deg '+(65-20*Math.sin(Math.PI*p)).toFixed(2)+'deg 92%';progress.style.width=(p*100).toFixed(1)+'%';angle.textContent=Math.round(p*360)+'° / 360°';}
-inspect.addEventListener('click',()=>{setManual(!manual);schedule();});reset.addEventListener('click',()=>{viewer.cameraOrbit='35deg 65deg 92%';viewer.jumpCameraToGoal?.();if(!manual&&canScroll())window.scrollTo({top:scrollY+chapter.getBoundingClientRect().top-document.querySelector('.nav').getBoundingClientRect().height-14,behavior:'smooth'});});full.addEventListener('click',async()=>{if(ready)try{setManual(true);await stage.requestFullscreen();}catch(e){setManual(!canScroll());}});document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&ready){setManual(!canScroll());schedule();}});function resize(){if(ready){setManual(!canScroll());controls();}update();}return{root,start,update,resize};});
+function update(){const top=document.querySelector('.walk-header').getBoundingClientRect().height+14;root.style.setProperty('--model-top',top+'px');if(!ready||!canScroll())return;if(manual&&!dragging&&!document.fullscreenElement&&Math.abs(scrollY-manualY)>65)setManual(false);if(manual)return;const r=chapter.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const travel=chapter.offsetHeight-sticky.offsetHeight,p=Math.max(0,Math.min(1,(top-r.top)/Math.max(1,travel)));viewer.cameraOrbit=(35+360*p).toFixed(2)+'deg '+(65-20*Math.sin(Math.PI*p)).toFixed(2)+'deg 92%';progress.style.transform='scaleX('+p.toFixed(3)+')';angle.textContent=Math.round(p*360)+'° / 360°';}
+inspect.addEventListener('click',()=>{setManual(!manual);schedule();});reset.addEventListener('click',()=>{viewer.cameraOrbit='35deg 65deg 92%';viewer.jumpCameraToGoal?.();if(!manual&&canScroll())window.scrollTo({top:scrollY+chapter.getBoundingClientRect().top-document.querySelector('.walk-header').getBoundingClientRect().height-14,behavior:'smooth'});});full.addEventListener('click',async()=>{if(ready)try{setManual(true);await stage.requestFullscreen();}catch(e){setManual(!canScroll());}});document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&ready){setManual(!canScroll());schedule();}});function resize(){if(ready){setManual(!canScroll());controls();}update();}return{root,start,update,resize};});
 let queued=false;function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;viewers.forEach(v=>v.update());});}}
 if('IntersectionObserver'in window){const loader=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){viewers.find(v=>v.root===e.target)?.start();loader.unobserve(e.target);}}),{rootMargin:'450px'});viewers.forEach(v=>loader.observe(v.root));}else viewers.forEach(v=>v.start());addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>viewers.forEach(v=>v.resize()));motion.addEventListener?.('change',()=>viewers.forEach(v=>v.resize()));compact.addEventListener?.('change',()=>viewers.forEach(v=>v.resize()));document.addEventListener('portfolio-view-change',()=>viewers.forEach(v=>v.resize()));schedule();
 })();
 </script>
 <script>
-(()=>{const scenes=[...document.querySelectorAll('[data-project-scene]')];function set(scene,open){const button=scene.querySelector('.scene-toggle'),content=scene.querySelector('.scene-content');scene.classList.toggle('is-open',open);button.setAttribute('aria-expanded',String(open));content.inert=!open;content.hidden=!open;scene.querySelector('.scene-icon').textContent=open?'−':'+';}scenes.forEach(scene=>{set(scene,true);scene.querySelector('.scene-toggle').addEventListener('click',()=>set(scene,!scene.classList.contains('is-open')));});})();
+(()=>{const scenes=[...document.querySelectorAll('[data-project-scene]')];function set(scene,open){const button=scene.querySelector('.scene-toggle'),content=scene.querySelector('.scene-content');scene.classList.toggle('is-open',open);button.setAttribute('aria-expanded',String(open));content.inert=!open;content.hidden=!open;scene.querySelector('.scene-icon').textContent=open?'−':'+';scene.querySelector('.walk-disclosure-label').textContent=open?'Hide overview':'Show overview';}scenes.forEach(scene=>{set(scene,true);scene.querySelector('.scene-toggle').hidden=false;scene.querySelector('.scene-toggle').addEventListener('click',()=>set(scene,!scene.classList.contains('is-open')));});})();
 </script>
 <script>
-(()=>{const buttons=[...document.querySelectorAll('[data-quick-view]')];buttons.forEach(button=>button.addEventListener('click',()=>{const before=button.getBoundingClientRect().top,enabled=document.documentElement.classList.toggle('quick-view');buttons.forEach(b=>{b.setAttribute('aria-pressed',String(!enabled));b.textContent=enabled?'Enable scroll effects':'Quick view';});document.dispatchEvent(new Event('portfolio-view-change'));const shift=button.getBoundingClientRect().top-before;if(Math.abs(shift)>1)window.scrollBy({top:shift,behavior:'instant'});}));})();
+(()=>{const buttons=[...document.querySelectorAll('[data-quick-view]')];buttons.forEach(button=>button.addEventListener('click',()=>{const before=button.getBoundingClientRect().top,enabled=document.documentElement.classList.toggle('quick-view');buttons.forEach(b=>{b.setAttribute('aria-pressed',String(!enabled));b.textContent=enabled?'Enable scroll effects':'Disable scroll effects';});document.dispatchEvent(new Event('portfolio-view-change'));const shift=button.getBoundingClientRect().top-before;if(Math.abs(shift)>1)window.scrollBy({top:shift,behavior:'instant'});}));})();
 </script>
 <script>
-(()=>{const app=document.getElementById('app'),nav=document.querySelector('.nav'),chapters=[...document.querySelectorAll('[data-project-transition]')],motion=matchMedia('(prefers-reduced-motion: reduce)');if(!app||!nav||!chapters.length)return;let queued=false,lastTop=-1;const clamp=n=>Math.max(0,Math.min(1,n));const ease=n=>{n=clamp(n);return n*n*n*(n*(n*6-15)+10);};
-function render(){queued=false;const top=Math.round(nav.getBoundingClientRect().height);if(top!==lastTop){app.style.setProperty('--chapter-nav',top+'px');lastTop=top;}if(motion.matches||document.documentElement.classList.contains('quick-view'))return;const h=Math.max(200,innerHeight-top);chapters.forEach(section=>{const r=section.getBoundingClientRect();if(r.top>innerHeight+h*.2||r.bottom<top-h*.2){section.style.setProperty('--chapter-opacity','0');return;}const enter=ease((top-h*.27-r.top)/(h*.94)),exit=ease((r.bottom-top-h*.55)/(h*1.02)),opacity=enter*exit;section.style.setProperty('--chapter-opacity',opacity.toFixed(3));section.style.setProperty('--chapter-shift',((1-enter)*10-(1-exit)*8).toFixed(1)+'px');section.style.setProperty('--chapter-scale',(0.995+opacity*.005).toFixed(4));section.style.setProperty('--chapter-line',(enter*exit).toFixed(3));});}
-function queue(){if(!queued){queued=true;requestAnimationFrame(render);}}addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);document.addEventListener('portfolio-view-change',queue);motion.addEventListener?.('change',queue);queue();})();
-</script>
-<script>
-(()=>{const nav=document.querySelector('.nav'),links=[...document.querySelectorAll('.navlinks a[href^="#"]')],sections=links.map(a=>({a,el:document.querySelector(a.getAttribute('href'))})).filter(x=>x.el);if(!nav)return;let pending=false,last=null;function update(){pending=false;const top=nav.getBoundingClientRect().height+20;let active=sections[0];for(const item of sections){if(item.el.getBoundingClientRect().top<=top)active=item;}if(active!==last){links.forEach(a=>{if(a===active?.a)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});last=active;}}function queue(){if(!pending){pending=true;requestAnimationFrame(update);}}addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);document.addEventListener('portfolio-view-change',queue);queue();})();
-</script>
-<script>
-(()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)');const map={'#project-intro-01':'#go-kart','#project-intro-02':'#ecocar','#project-intro-03':'#cad-design','#project-intro-04':'#rocketry'};const anchors=[...document.querySelectorAll('a[href^="#project-intro-"]')].map(a=>({a,original:a.getAttribute('href')}));function sync(){const skip=reduced.matches||document.documentElement.classList.contains('quick-view');anchors.forEach(({a,original})=>a.setAttribute('href',skip?map[original]:original));}document.addEventListener('portfolio-view-change',sync);reduced.addEventListener?.('change',sync);sync();})();
+/* A single native-fragment walkthrough controller, with no scroll hijacking. */
+(() => {
+  const app = document.getElementById('app');
+  const header = document.querySelector('.walk-header');
+  const progress = document.querySelector('.walk-progress');
+  const links = [...progress.querySelectorAll('[data-walk-link]')];
+  const projects = links.map(link => document.getElementById(link.hash.slice(1)));
+  const steps = [...document.querySelectorAll('[data-walk-step]')];
+  const stepSections = steps.map(link => document.getElementById(link.hash.slice(1)));
+  const mainLinks = [...document.querySelectorAll('.navlinks a[href^="#"]')];
+  const mainSections = mainLinks.map(link => document.getElementById(link.hash.slice(1)));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const intros = [...document.querySelectorAll('[data-walk-reveal]')];
+  let spy, reveal, frame = 0, headerHeight = 0;
+  const setCurrent = (items, index, value = 'location') => items.forEach((link, i) => {
+    if (index === i) link.setAttribute('aria-current', value);
+    else link.removeAttribute('aria-current');
+  });
+  function readingLine() {
+    return Math.min(innerHeight - 1, headerHeight + Math.min(100, Math.max(18, (innerHeight - headerHeight) * .15)));
+  }
+  function activeAt(sections, line) {
+    return sections.findIndex(el => {
+      if (!el) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.top <= line && rect.bottom > line;
+    });
+  }
+  function sync() {
+    frame = 0;
+    const line = readingLine();
+    const project = activeAt(projects, line);
+    setCurrent(links, project);
+    setCurrent(steps, project === 0 ? activeAt(stepSections, line) : -1, 'step');
+    let main = -1;
+    for (let i = 0; i < mainSections.length; i++) {
+      if (mainSections[i] && mainSections[i].getBoundingClientRect().top <= line) main = i;
+    }
+    // Keep the project-group link current until the last project ends.
+    if (project === 0) main = mainLinks.findIndex(link => link.hash === '#go-kart');
+    else if (project > 0) main = mainLinks.findIndex(link => link.hash === '#experience');
+    setCurrent(mainLinks, main);
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(sync);
+  }
+  function measure() {
+    headerHeight = Math.ceil(header.getBoundingClientRect().height);
+    app.style.setProperty('--chapter-nav', headerHeight + 'px');
+    if ('IntersectionObserver' in window) {
+      if (spy) spy.disconnect();
+      const line = Math.floor(readingLine());
+      // Observe a one-pixel reading line beneath the sticky header; whole
+      // project sections remain current even during long CAD/FEA content.
+      spy = new IntersectionObserver(schedule, {
+        rootMargin: '-' + line + 'px 0px -' + Math.max(0, innerHeight-line-1) + 'px 0px',
+        threshold:0
+      });
+      [...new Set([...projects,...stepSections,...mainSections].filter(Boolean))].forEach(el => spy.observe(el));
+    }
+    schedule();
+  }
+  function setupReveal() {
+    if (reveal) reveal.disconnect();
+    const enabled = !motion.matches && !document.documentElement.classList.contains('quick-view');
+    document.documentElement.classList.toggle('walk-motion', enabled);
+    intros.forEach(el => el.classList.remove('walk-pending'));
+    if (!enabled || !('IntersectionObserver' in window)) return;
+    reveal = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('walk-pending');
+          entry.target.dataset.walkSeen = 'true';
+          reveal.unobserve(entry.target);
+        }
+      });
+    }, {rootMargin:'0px 0px -6% 0px',threshold:0});
+    intros.forEach(el => {
+      if (el.dataset.walkSeen) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < innerHeight) { el.dataset.walkSeen = 'true'; return; }
+      el.classList.add('walk-pending');
+      reveal.observe(el);
+    });
+  }
+  // Scoped shortcuts leave arrows, typing, Tab, and model-viewer controls intact.
+  progress.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const link = event.target.closest('[data-walk-link]');
+    if (!link) return;
+    const delta = ['ArrowRight','j','J'].includes(event.key) ? 1 : ['ArrowLeft','k','K'].includes(event.key) ? -1 : 0;
+    if (!delta) return;
+    event.preventDefault();
+    const next = links[links.indexOf(link) + delta];
+    if (next) {
+      next.focus({preventScroll:true});
+      // Same fragment links/history and scroll-margin as pointer navigation.
+      next.click();
+      next.focus({preventScroll:true});
+    }
+  });
+  // Native anchor navigation should always show a destination immediately,
+  // even when smooth scrolling is disabled or a hash is visited directly.
+  function revealHash() {
+    const target = document.getElementById(location.hash.slice(1));
+    const intro = target && (target.matches('[data-walk-reveal]') ? target : target.querySelector('[data-walk-reveal]'));
+    if (intro) {
+      intro.classList.remove('walk-pending');
+      intro.dataset.walkSeen = 'true';
+    }
+    schedule();
+  }
+  addEventListener('hashchange', revealHash);
+  addEventListener('resize', measure, {passive:true});
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(measure).observe(header);
+  }
+  if (!('IntersectionObserver' in window)) addEventListener('scroll',schedule,{passive:true});
+  document.addEventListener('portfolio-view-change', () => { setupReveal(); measure(); });
+  if (motion.addEventListener) motion.addEventListener('change',() => { setupReveal(); measure(); });
+  else if (motion.addListener) motion.addListener(() => { setupReveal(); measure(); });
+  measure();
+  setupReveal();
+  revealHash();
+})();
+
 </script>
 </body>
 </html>
